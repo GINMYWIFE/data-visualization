@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameInsight · Steam 游戏评价可视化</title>
+<style>
+  :root{
+    --bg:#F7F8FA; --card:#FFFFFF; --primary:#2563EB; --steam:#174A72;
+    --text:#1F2937; --muted:#6B7280; --border:#E5E7EB;
+    --pos:#16A34A; --neg:#DC5555; --neu:#F59E0B;
+    --radius:12px;
+    --shadow:0 1px 2px rgba(17,24,39,.05), 0 1px 3px rgba(17,24,39,.06);
+    --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:16px;
+    --sidebar:224px; --topbar:64px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text); min-height:100vh;
+    font-family:"Source Han Sans SC","Noto Sans SC","思源黑体","Microsoft YaHei",system-ui,sans-serif;
+    font-size:var(--fs-md); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num, .en{font-family:Inter,"Segoe UI",system-ui,sans-serif}
+
+  /* ---------- 左侧导航 ---------- */
+  .sidebar{
+    position:fixed; inset:0 auto 0 0; width:var(--sidebar);
+    background:var(--card); border-right:1px solid var(--border);
+    display:flex; flex-direction:column; padding:24px 14px 16px; z-index:20;
+  }
+  .brand{display:flex; align-items:center; gap:10px; padding:0 6px 22px}
+  .brand .logo{
+    width:34px; height:34px; border-radius:9px; background:var(--primary);
+    display:grid; place-items:center; color:#fff; flex:none;
+  }
+  .brand .name{font-weight:700; font-size:17px; letter-spacing:.2px; color:var(--steam)}
+  .brand .sub{display:block; font-size:11px; color:var(--muted); font-weight:400; letter-spacing:.4px}
+  .nav{display:flex; flex-direction:column; gap:2px}
+  .nav .grp{font-size:11px; color:var(--muted); letter-spacing:1.2px; padding:14px 10px 6px; text-transform:uppercase}
+  .nav a{
+    display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px;
+    color:var(--text); text-decoration:none; font-size:var(--fs-md); cursor:pointer;
+    border:1px solid transparent; transition:background .12s, color .12s;
+  }
+  .nav a svg{width:18px; height:18px; flex:none; color:var(--muted)}
+  .nav a:hover{background:#F1F5F9}
+  .nav a.active{background:#EFF4FF; color:var(--primary); font-weight:600}
+  .nav a.active svg{color:var(--primary)}
+  .nav a.disabled{opacity:.45; cursor:not-allowed}
+  .sidebar .foot{margin-top:auto; font-size:11px; color:var(--muted); padding:10px 10px 0; line-height:1.6}
+
+  /* ---------- 主区域 ---------- */
+  .main{margin-left:var(--sidebar); min-width:0}
+  .topbar{
+    position:sticky; top:0; z-index:15; height:var(--topbar);
+    background:rgba(255,255,255,.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:14px; padding:0 28px;
+  }
+  .topbar h1{font-size:17px; margin:0; font-weight:600; white-space:nowrap}
+  .topbar .grow{flex:1}
+  .topbar .tools{display:flex; align-items:center; gap:14px}
+  .topbar .tools.hide{display:none}
+  .field{position:relative; display:flex; align-items:center}
+  .field svg{position:absolute; left:10px; width:16px; height:16px; color:var(--muted); pointer-events:none}
+  .field input, select{
+    height:36px; border:1px solid var(--border); border-radius:8px; background:#fff;
+    color:var(--text); font-size:var(--fs-sm); padding:0 12px; font-family:inherit;
+  }
+  .field input{padding-left:34px; width:230px}
+  select{padding:0 30px 0 12px; cursor:pointer}
+  input:focus, select:focus{outline:2px solid #BFD4FF; outline-offset:0; border-color:var(--primary)}
+  .updated{font-size:var(--fs-xs); color:var(--muted); white-space:nowrap; display:flex; align-items:center; gap:6px}
+
+  .content{padding:26px 28px 48px; max-width:1440px}
+  .page{display:none}
+  .page.show{display:block}
+
+  /* ---------- 通用组件 ---------- */
+  .page-head{margin-bottom:20px}
+  .page-head h2{margin:0 0 6px; font-size:22px; letter-spacing:.2px}
+  .page-head p{margin:0; color:var(--muted); font-size:var(--fs-sm); max-width:760px}
+
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:20px}
+  .kpi{background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px 18px; box-shadow:var(--shadow)}
+  .kpi .lab{font-size:var(--fs-xs); color:var(--muted); display:flex; align-items:center; gap:6px}
+  .kpi .val{font-size:26px; font-weight:650; margin-top:6px; letter-spacing:.2px; color:var(--steam)}
+  .kpi .val.pos{color:var(--pos)} .kpi .val.neg{color:var(--neg)}
+
+  .cards{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px 18px 12px; box-shadow:var(--shadow); min-width:0; display:flex; flex-direction:column}
+  .card h3{margin:0; font-size:var(--fs-lg); font-weight:600}
+  .card .hint{color:var(--muted); font-size:var(--fs-xs); margin:3px 0 10px}
+  .c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}
+  .c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c3{grid-column:span 3}
+  @media(max-width:900px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}}
+  svg{display:block; width:100%; overflow:visible}
+  .ax-t{fill:var(--muted); font-size:11px; font-family:Inter,"Segoe UI",sans-serif}
+  .ax-l{fill:var(--text); font-size:12px}
+  .grid-l{stroke:var(--border); stroke-dasharray:2 4}
+  .legend{display:flex; flex-wrap:wrap; gap:16px; margin:8px 2px 2px; font-size:var(--fs-xs); color:var(--muted)}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .tip{position:fixed; pointer-events:none; background:#111827; color:#F9FAFB; border-radius:8px;
+    padding:8px 11px; font-size:var(--fs-xs); line-height:1.55; opacity:0; transition:opacity .1s;
+    z-index:90; max-width:300px; box-shadow:0 8px 24px rgba(17,24,39,.22)}
+  .tip b{color:#93C5FD}
+  .empty{color:var(--muted); text-align:center; padding:34px 0; font-size:var(--fs-sm)}
+
+  /* ---------- 表格 ---------- */
+  .table-wrap{overflow:auto; border:1px solid var(--border); border-radius:10px}
+  table{border-collapse:collapse; width:100%; font-size:var(--fs-sm)}
+  th,td{padding:9px 12px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap}
+  th{background:#F9FAFB; color:var(--muted); font-weight:600; font-size:var(--fs-xs);
+    letter-spacing:.4px; position:sticky; top:0}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#F9FBFF}
+  td.n, th.n{text-align:right; font-family:Inter,"Segoe UI",sans-serif}
+  .pill{display:inline-flex; align-items:center; gap:5px; padding:1px 9px; border-radius:999px;
+    font-size:11px; font-weight:600; border:1px solid transparent}
+  .pill.pos{color:#15803D; background:#EFFAF2; border-color:#BBEBC8}
+  .pill.neg{color:#B03636; background:#FDF1F1; border-color:#F4C9C9}
+  .pill.neu{color:#9A5B00; background:#FFF7E6; border-color:#F8DFAC}
+  .pill.gray{color:var(--muted); background:#F3F4F6; border-color:var(--border)}
+
+  /* ---------- 搜索/筛选行 ---------- */
+  .toolrow{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px}
+  .toolrow .field input{width:280px}
+  .chipbar{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+  .chip{display:inline-flex; align-items:center; gap:7px; background:#EFF4FF; color:var(--primary);
+    border:1px solid #D6E2FF; border-radius:999px; padding:3px 10px; font-size:var(--fs-xs)}
+  .chip b{font-weight:600}
+  .chip .x{cursor:pointer; color:#7C97D6; font-weight:700}
+  .chip .x:hover{color:var(--neg)}
+  .btn{border:1px solid var(--border); background:#fff; color:var(--text); border-radius:8px;
+    padding:7px 13px; font-size:var(--fs-sm); cursor:pointer; font-family:inherit; display:inline-flex;
+    align-items:center; gap:6px}
+  .btn:hover{background:#F9FAFB}
+  .btn.primary{background:var(--primary); color:#fff; border-color:var(--primary)}
+  .btn.primary:hover{background:#1D4FD8}
+
+  /* ---------- 详情页头部 ---------- */
+  .game-head{display:flex; gap:18px; align-items:flex-start; margin-bottom:20px;
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 20px; box-shadow:var(--shadow)}
+  .cover{width:110px; height:110px; border-radius:12px; flex:none; display:grid; place-items:center;
+    background:#EFF4FF; color:var(--primary); border:1px solid #D6E2FF}
+  .game-head .meta{min-width:0; flex:1}
+  .game-head h2{margin:0 0 4px; font-size:20px}
+  .game-head .tags{display:flex; flex-wrap:wrap; gap:7px; margin:8px 0}
+  .game-head .desc{color:var(--muted); font-size:var(--fs-sm); margin-top:6px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .game-head .stats{display:flex; gap:26px; flex:none; padding-left:6px}
+  .stat .lab{font-size:11px; color:var(--muted)}
+  .stat .val{font-size:20px; font-weight:650; color:var(--steam)}
+  .stat .val.pos{color:var(--pos)}
+  @media(max-width:900px){.game-head{flex-wrap:wrap}.game-head .stats{padding-left:0}}
+
+  /* ---------- 多选 ---------- */
+  .picker{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
+  .pick{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border);
+    background:#fff; border-radius:999px; padding:5px 13px; font-size:var(--fs-sm); cursor:pointer;
+    color:var(--text); user-select:none}
+  .pick:hover{border-color:#BFD4FF; background:#F9FBFF}
+  .pick[aria-pressed="true"]{background:#EFF4FF; border-color:var(--primary); color:var(--primary); font-weight:600}
+  .pick[aria-disabled="true"]{opacity:.4; cursor:not-allowed}
+  .pick[aria-disabled="true"]:hover{border-color:var(--border); background:#fff}
+  .pick i{width:8px; height:8px; border-radius:50%; display:inline-block}
+
+  /* ---------- 分页 ---------- */
+  .pager{display:flex; align-items:center; gap:8px; justify-content:flex-end; padding:14px 2px 2px; flex-wrap:wrap}
+  .pager .info{margin-right:auto; color:var(--muted); font-size:var(--fs-xs)}
+  .pager button{min-width:34px; height:32px; border:1px solid var(--border); background:#fff;
+    border-radius:7px; cursor:pointer; font-size:var(--fs-sm); color:var(--text)}
+  .pager button:hover:not(:disabled){border-color:var(--primary); color:var(--primary)}
+  .pager button.on{background:var(--primary); color:#fff; border-color:var(--primary)}
+  .pager button:disabled{opacity:.4; cursor:not-allowed}
+
+  /* ---------- 评论/列表 ---------- */
+  .list{display:flex; flex-direction:column; gap:10px}
+  .row-item{border:1px solid var(--border); border-radius:10px; padding:13px 15px; background:#fff}
+  .row-item .top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .row-item .nm{font-weight:600}
+  .row-item .sm{color:var(--muted); font-size:var(--fs-xs)}
+  .row-item p{margin:8px 0 0; color:#374151; font-size:var(--fs-sm); line-height:1.65}
+  .row-item p.clamp{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .more{color:var(--primary); font-size:var(--fs-xs); cursor:pointer; background:none; border:none;
+    padding:0; margin-top:4px; font-family:inherit}
+  .more:hover{text-decoration:underline}
+  .bars{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+  .brow{display:grid; grid-template-columns:88px 1fr 52px; gap:10px; align-items:center; font-size:var(--fs-sm)}
+  .brow .t{height:8px; border-radius:999px; background:#EEF1F5; overflow:hidden}
+  .brow .t span{display:block; height:100%; border-radius:999px}
+  .brow .k{color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .brow .v{text-align:right; font-family:Inter,"Segoe UI",sans-serif; color:var(--text); font-size:var(--fs-xs)}
+
+  /* ---------- 响应式 ---------- */
+  @media(max-width:1024px){
+    :root{--sidebar:72px}
+    .brand .name, .brand .sub, .nav a span, .nav .grp, .sidebar .foot{display:none}
+    .brand{justify-content:center; padding:0 0 18px}
+    .nav a{justify-content:center; padding:11px 0}
+  }
+  @media(max-width:760px){
+    .topbar{padding:0 14px; gap:8px; height:auto; flex-wrap:wrap; padding-top:10px; padding-bottom:10px}
+    .field input{width:140px}
+    .content{padding:18px 14px 40px}
+    .updated{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 左侧导航 ================= -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg>
+    </div>
+    <div>
+      <div class="name">GameInsight</div>
+      <span class="sub">STEAM ANALYTICS</span>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <div class="grp">分析</div>
+    <a data-page="overview" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>数据总览</span></a>
+    <a data-page="game">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+      <span>游戏评价分析</span></a>
+    <a data-page="trend">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      <span>评价趋势分析</span></a>
+    <a data-page="compare">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></svg>
+      <span>多游戏对比</span></a>
+    <a data-page="browse">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>游戏列表</span></a>
+  </nav>
+  <div class="foot">数据：Steam 商店快照<br>1984–2023 · 10,941 款</div>
+</aside>
+
+<!-- ================= 主区域 ================= -->
+<main class="main">
+  <div class="topbar">
+    <h1 id="pageTitle">数据总览</h1>
+    <div class="grow"></div>
+    <div class="tools" id="topTools">
+      <select id="globalGenre" aria-label="游戏分类"><option value="">全部分类</option></select>
+      <select id="globalYear" aria-label="时间范围">
+        <option value="">全部时间</option>
+        <option value="1984-1999">1984–1999</option>
+        <option value="2000-2009">2000–2009</option>
+        <option value="2010-2014">2010–2014</option>
+        <option value="2015-2019">2015–2019</option>
+        <option value="2020-2023">2020–2023</option>
+      </select>
+      <div class="updated" id="updated"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- ============ 页面一：数据总览 ============ -->
+    <section class="page show" id="page-overview">
+      <div class="page-head">
+        <h2>数据总览</h2>
+        <p>欢迎！这里汇总了 Steam 商店快照的整体情况：从评价数量、好评率到类型分布，帮助你快速建立对这批数据的直觉。所有图表都会随右上角的搜索、分类与时间筛选实时更新。</p>
+      </div>
+      <div class="kpis" id="ovKpis"></div>
+      <div class="cards">
+        <div class="card c6">
+          <h3>游戏评价数量 Top 10</h3>
+          <div class="hint">按评论总数排序，颜色表示好评率高低</div>
+          <svg id="ovTop"></svg>
+        </div>
+        <div class="card c6">
+          <h3>游戏好评率排名</h3>
+          <div class="hint">评论数 ≥ 500 的游戏，避免样本过小造成的噪声</div>
+          <svg id="ovRank"></svg>
+        </div>
+        <div class="card c8">
+          <h3>整体评价趋势</h3>
+          <div class="hint">按发行年份统计的平均好评占比（每年样本 ≥ 10 款）</div>
+          <svg id="ovTrend"></svg>
+          <div class="legend"><span><i style="background:var(--primary)"></i>平均好评占比</span>
+            <span><i style="background:#CBD5E1"></i>样本数（柱）</span></div>
+        </div>
+        <div class="card c4">
+          <h3>评价构成占比</h3>
+          <div class="hint">好评 / 中性 / 差评</div>
+          <svg id="ovDonut"></svg>
+          <div class="legend"><span><i style="background:var(--pos)"></i>好评</span>
+            <span><i style="background:var(--neu)"></i>中性</span>
+            <span><i style="background:var(--neg)"></i>差评</span></div>
+          <div class="hint" style="margin-top:8px">口径：好评占比 ≥ 80% 为好评，60–80% 为中性，&lt; 60% 为差评（仅统计有评分的游戏）。</div>
+        </div>
+        <div class="card c12">
+          <h3>热门游戏评价分布</h3>
+          <div class="hint">评论数最高的 6 款游戏，拆分为好评与差评数量</div>
+          <svg id="ovHot"></svg>
+          <div class="legend"><span><i style="background:var(--pos)"></i>好评</span>
+            <span><i style="background:var(--neg)"></i>差评</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面二：游戏评价分析 ============ -->
+    <section class="page" id="page-game">
+      <div class="page-head">
+        <h2>游戏评价分析</h2>
+        <p>查看单款游戏的详细评价情况：基本信息、评价等级、好评与差评数量，以及价格档位中的相对位置。可用下方搜索框切换游戏。</p>
+      </div>
+      <div class="toolrow">
+        <div class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="gameSearch" type="search" placeholder="搜索并切换游戏…" autocomplete="off" list="gameOptions">
+        </div>
+        <datalist id="gameOptions"></datalist>
+        <span class="sm" style="color:var(--muted);font-size:var(--fs-xs)">默认展示好评数最高的热门游戏</span>
+      </div>
+      <div class="game-head" id="gameHead"></div>
+      <div class="kpis" id="gameKpis"></div>
+      <div class="cards">
+        <div class="card c6">
+          <h3>好评与差评数量</h3>
+          <div class="hint">按好评占比 × 评论总数估算</div>
+          <svg id="gSplit"></svg>
+          <div class="legend"><span><i style="background:var(--pos)"></i>好评</span>
+            <span><i style="background:var(--neg)"></i>差评</span></div>
+        </div>
+        <div class="card c6">
+          <h3>玩家评价分布</h3>
+          <div class="hint">该游戏的好评占比在全体游戏中的位置</div>
+          <svg id="gDist"></svg>
+        </div>
+        <div class="card c7">
+          <h3>评价数量随年份变化</h3>
+          <div class="hint">同类型游戏按发行年份的评论数中位数，与该游戏对比</div>
+          <svg id="gYear"></svg>
+        </div>
+        <div class="card c5">
+          <h3>不同时间段的平均好评率</h3>
+          <div class="hint">同类型游戏在各年代的平均好评占比</div>
+          <svg id="gEra"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面三：评价趋势分析 ============ -->
+    <section class="page" id="page-trend">
+      <div class="page-head">
+        <h2>评价趋势分析</h2>
+        <p>Steam 的发行量与口碑随时间如何变化？本页按发行年份与年代展开，并可切换不同的指标口径。</p>
+      </div>
+      <div class="toolrow">
+        <select id="trendMetric" aria-label="指标">
+          <option value="pos">平均好评占比</option>
+          <option value="rev">评论数中位数</option>
+          <option value="n">发行数量</option>
+        </select>
+        <span class="sm" style="color:var(--muted);font-size:var(--fs-xs)">柱状图始终表示当年发行数量</span>
+      </div>
+      <div class="cards">
+        <div class="card c8">
+          <h3>年度趋势</h3>
+          <div class="hint" id="trendHint">折线 = 平均好评占比，柱 = 当年发行数量（2000 年起）</div>
+          <svg id="tYear"></svg>
+          <div class="legend"><span><i style="background:var(--primary)"></i>所选指标</span>
+            <span><i style="background:#CBD5E1"></i>发行数量</span></div>
+        </div>
+        <div class="card c4">
+          <h3>各年代概览</h3>
+          <div class="hint">按发行年代聚合</div>
+          <svg id="tEra"></svg>
+        </div>
+        <div class="card c6">
+          <h3>价格档位 × 平均好评</h3>
+          <div class="hint">价格越高，口碑是否越差？</div>
+          <svg id="tBand"></svg>
+        </div>
+        <div class="card c6">
+          <h3>类型 × 平均好评</h3>
+          <div class="hint">仅显示游戏数 ≥ 80 的类型</div>
+          <svg id="tGenre"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面四：多游戏对比 ============ -->
+    <section class="page" id="page-compare">
+      <div class="page-head">
+        <h2>多游戏对比</h2>
+        <p>选择 2–5 款游戏进行并列比较：评论总量、好评率与差评率。</p>
+      </div>
+      <div class="picker" id="cmpPicker"></div>
+      <div class="cards">
+        <div class="card c7">
+          <h3>评价数量对比</h3>
+          <div class="hint">分组柱状图：每款游戏的好评数与差评数</div>
+          <svg id="cmpBar"></svg>
+          <div class="legend"><span><i style="background:var(--pos)"></i>好评</span>
+            <span><i style="background:var(--neg)"></i>差评</span></div>
+        </div>
+        <div class="card c5">
+          <h3>好评率 / 差评率</h3>
+          <div class="hint">按所选游戏并列</div>
+          <svg id="cmpRate"></svg>
+          <div class="legend"><span><i style="background:var(--pos)"></i>好评率</span>
+            <span><i style="background:var(--neg)"></i>差评率</span></div>
+        </div>
+        <div class="card c12">
+          <h3>对比表格</h3>
+          <div class="hint">关键指标一览</div>
+          <div class="table-wrap"><table id="cmpTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面五：游戏列表 ============ -->
+    <section class="page" id="page-browse">
+      <div class="page-head">
+        <h2>游戏列表</h2>
+        <p>浏览全部游戏，支持关键词搜索、评价筛选、类型筛选与分页。点击任意一行可在「游戏评价分析」中查看详情。</p>
+      </div>
+      <div class="toolrow">
+        <div class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="brSearch" type="search" placeholder="搜索游戏名称或开发商…" autocomplete="off">
+        </div>
+        <select id="brRating">
+          <option value="">全部评价</option>
+          <option value="pos">仅好评</option>
+          <option value="neu">仅中性</option>
+          <option value="neg">仅差评</option>
+          <option value="rated">仅有评分</option>
+        </select>
+        <select id="brSort">
+          <option value="rc">按评论数</option>
+          <option value="pos">按好评率</option>
+          <option value="name">按名称</option>
+          <option value="price">按价格</option>
+        </select>
+        <button class="btn" id="brReset">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          重置
+        </button>
+      </div>
+      <div class="card c12" style="padding:0;border:none;box-shadow:none;background:transparent">
+        <div class="table-wrap" style="background:#fff">
+          <table id="brTable">
+            <thead><tr>
+              <th>游戏</th><th>类型</th><th class="n">价格</th><th class="n">好评率</th>
+              <th class="n">评论数</th><th>评价</th><th class="n">评分</th><th>发行年份</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pager" id="brPager"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="tip" id="tip"></div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.__STEAM__;
+const COL = { primary:"#2563EB", steam:"#174A72", text:"#1F2937", muted:"#6B7280",
+  border:"#E5E7EB", pos:"#16A34A", neg:"#DC5555", neu:"#F59E0B", neutralBar:"#CBD5E1" };
+const NS = "http://www.w3.org/2000/svg";
+const R = D.rows;   // [id,name,genre,price,sent,rc,dlc,free,pos_pct,meta,dev,desc,year]
+const IDX = {id:0,name:1,genre:2,price:3,sent:4,rc:5,dlc:6,free:7,pos:8,meta:9,dev:10,desc:11,year:12};
+
+/* ---------- 全局筛选状态 ---------- */
+const G = { q:"", genre:"", year:"" };
+function inYear(y){ if(!G.year) return true; if(y==null) return false;
+  const [a,b]=G.year.split("-").map(Number); return y>=a && y<=b; }
+function passGlobal(r){
+  if(G.genre && r[IDX.genre] !== G.genre) return false;
+  if(!inYear(r[IDX.year])) return false;
+  if(G.q && !r[IDX.name].toLowerCase().includes(G.q)) return false;
+  return true;
+}
+function filteredRows(){ return R.filter(passGlobal); }
+/* 用筛选后的明细重算一组聚合，保证顶部筛选对每一页都生效 */
+function aggregate(rows){
+  const rated = rows.filter(r=>r[IDX.pos]!=null);
+  const posN = rated.filter(r=>r[IDX.pos]>=0.80).length;
+  const neuN = rated.filter(r=>r[IDX.pos]>=0.60 && r[IDX.pos]<0.80).length;
+  const negN = rated.filter(r=>r[IDX.pos]<0.60).length;
+  const reviews = rows.reduce((a,r)=>a+(r[IDX.rc]||0),0);
+  const meanPos = rated.length ? rated.reduce((a,r)=>a+r[IDX.pos],0)/rated.length : null;
+
+  const top = rows.filter(r=>r[IDX.rc]!=null).sort((a,b)=>b[IDX.rc]-a[IDX.rc]).slice(0,10)
+    .map(r=>({name:r[IDX.name].slice(0,34), v:r[IDX.rc], pos:r[IDX.pos]}));
+  const rank = rows.filter(r=>r[IDX.rc]>=500 && r[IDX.pos]!=null)
+    .sort((a,b)=>b[IDX.pos]-a[IDX.pos]).slice(0,10)
+    .map(r=>({name:r[IDX.name].slice(0,34), v:r[IDX.pos], rc:r[IDX.rc]}));
+  const hot = rows.filter(r=>r[IDX.rc]!=null && r[IDX.pos]!=null).sort((a,b)=>b[IDX.rc]-a[IDX.rc]).slice(0,6)
+    .map(r=>({name:r[IDX.name].slice(0,22),
+      pos:Math.round(r[IDX.rc]*r[IDX.pos]), neg:r[IDX.rc]-Math.round(r[IDX.rc]*r[IDX.pos])}));
+
+  const byYear = {};
+  rows.forEach(r=>{ const y=r[IDX.year]; if(y==null) return;
+    const o=byYear[y]||(byYear[y]={n:0,pos:[],rc:[]}); o.n++;
+    if(r[IDX.pos]!=null) o.pos.push(r[IDX.pos]);
+    if(r[IDX.rc]!=null) o.rc.push(r[IDX.rc]); });
+  const trend = Object.keys(byYear).map(Number).sort((a,b)=>a-b).filter(y=>byYear[y].n>=5)
+    .map(y=>({y, n:byYear[y].n,
+      pos: byYear[y].pos.length ? byYear[y].pos.reduce((a,b)=>a+b,0)/byYear[y].pos.length : null,
+      rev: byYear[y].rc.length ? byYear[y].rc.sort((a,b)=>a-b)[Math.floor(byYear[y].rc.length/2)] : null}));
+
+  const bands = ["免费","0-5€","5-10€","10-20€","20-30€","30-50€","50-100€",">100€"];
+  const bandOf = r => r[IDX.free] ? "免费" : (r[IDX.price]==null ? null :
+    r[IDX.price]<=5?"0-5€":r[IDX.price]<=10?"5-10€":r[IDX.price]<=20?"10-20€":
+    r[IDX.price]<=30?"20-30€":r[IDX.price]<=50?"30-50€":r[IDX.price]<=100?"50-100€":">100€");
+  const band = bands.map(b=>{
+    const xs = rows.filter(r=>bandOf(r)===b);
+    const ps = xs.filter(r=>r[IDX.pos]!=null).map(r=>r[IDX.pos]);
+    const rcs = xs.filter(r=>r[IDX.rc]!=null).map(r=>r[IDX.rc]).sort((a,b2)=>a-b2);
+    return {band:b, n:xs.length,
+      pos: ps.length ? ps.reduce((a,c)=>a+c,0)/ps.length : null,
+      rev: rcs.length ? rcs[Math.floor(rcs.length/2)] : null};
+  });
+
+  const gmap = {};
+  rows.forEach(r=>{ const g=r[IDX.genre]; const o=gmap[g]||(gmap[g]={n:0,pos:[],rc:[],price:[]});
+    o.n++; if(r[IDX.pos]!=null) o.pos.push(r[IDX.pos]);
+    if(r[IDX.rc]!=null) o.rc.push(r[IDX.rc]); if(r[IDX.price]!=null) o.price.push(r[IDX.price]); });
+  const genre = Object.keys(gmap).map(g=>{
+    const o=gmap[g]; const med=a=>a.length?a.slice().sort((x,y)=>x-y)[Math.floor(a.length/2)]:null;
+    return {name:g, n:o.n,
+      pos: o.pos.length ? o.pos.reduce((a,b)=>a+b,0)/o.pos.length : null,
+      rev: med(o.rc), price: med(o.price)};
+  }).sort((a,b)=>b.n-a.n);
+
+  return {n:rows.length, reviews, rated:rated.length, posN, neuN, negN, meanPos, top, rank, hot, trend, band, genre,
+    posRate: rated.length ? posN/rated.length : null};
+}
+
+/* ---------- 小工具 ---------- */
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for(const k in attrs) n.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+function tx(parent, x, y, s, cls, anchor){
+  const t = el("text", {x, y, class: cls || "ax-t"}, parent);
+  if(anchor) t.setAttribute("text-anchor", anchor);
+  t.textContent = s; return t;
+}
+function box(svg){ const W = svg.clientWidth || 560; const vb = svg.viewBox.baseVal;
+  const H = (vb && vb.height) || parseFloat(svg.getAttribute("data-h")) || 280; return {W, H}; }
+function setup(svg, h){
+  svg.innerHTML = ""; svg.setAttribute("data-h", h);
+  const W = svg.clientWidth || 560;
+  svg.setAttribute("viewBox", `0 0 ${W} ${h}`);
+  return {W, H:h};
+}
+function fmt(n){ if(n==null) return "—";
+  if(n>=1e6) return (n/1e6).toFixed(2)+"M";
+  if(n>=1e4) return Math.round(n/1e3)+"K";
+  if(n>=1e3) return (n/1e3).toFixed(1)+"K";
+  return String(Math.round(n)); }
+function pct(v, d=1){ return v==null ? "—" : (v*100).toFixed(d)+"%"; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function bucket(p){ if(p==null) return null; return p>=0.80 ? "pos" : (p>=0.60 ? "neu" : "neg"); }
+function bucketPill(p){
+  const b = bucket(p);
+  if(b==="pos") return '<span class="pill pos">好评</span>';
+  if(b==="neu") return '<span class="pill neu">中性</span>';
+  if(b==="neg") return '<span class="pill neg">差评</span>';
+  return '<span class="pill gray">暂无评分</span>';
+}
+function ticks(max, n){
+  if(!(max > 0) || !isFinite(max)) return [0];
+  const step0 = max/n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const norm = step0/mag;
+  const step = (norm<=1?1:norm<=2?2:norm<=5?5:10)*mag;
+  if(!(step > 0)) return [0];
+  const out=[]; for(let v=0; v<=max+step*1e-3 && out.length<50; v+=step) out.push(v);
+  return out;
+}
+function lerpColor(a, b, t){
+  t = Math.max(0, Math.min(1, t));
+  const pa = [1,3,5].map(i=>parseInt(a.slice(i,i+2),16));
+  const pb = [1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+  return "rgb(" + pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(",") + ")";
+}
+function posColor(p){ // 好评率 → 红→黄→绿
+  if(p==null) return COL.neutralBar;
+  return p>=0.5 ? lerpColor("#F59E0B", COL.pos, (p-0.5)/0.5) : lerpColor(COL.neg, "#F59E0B", p/0.5);
+}
+
+/* ---------- Tooltip ---------- */
+const tip = document.getElementById("tip");
+function showTip(html, ev){
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const pad = 14, r = tip.getBoundingClientRect();
+  let x = ev.clientX+pad, y = ev.clientY+pad;
+  if(x+r.width > innerWidth) x = ev.clientX-r.width-pad;
+  if(y+r.height > innerHeight) y = ev.clientY-r.height-pad;
+  tip.style.left = x+"px"; tip.style.top = y+"px";
+}
+function hideTip(){ tip.style.opacity = 0; }
+
+/* ============================================================
+   通用图表：横向条形
+   ============================================================ */
+function hbar(svg, data, opt){
+  const {W} = setup(svg, opt.h || Math.max(220, data.length*30+30));
+  const H = opt.h || Math.max(220, data.length*30+30);
+  const m = {t:8, r:opt.right||54, b:8, l:opt.left||150};
+  const iw = W-m.l-m.r, ih = H-m.t-m.b;
+  const maxV = Math.max(...data.map(d=>d.v), 1);
+  const bh = ih/data.length;
+  data.forEach((d,i) => {
+    const y = m.t+i*bh, w = Math.max(2, d.v/maxV*iw);
+    const g = el("g", {class:"bar"}, svg);
+    el("rect", {x:0, y:y+bh*0.08, width:m.l-8, height:bh*0.84, fill:"transparent"}, g);
+    tx(g, m.l-10, y+bh*0.62, d.label, "ax-l", "end");
+    const rect = el("rect", {x:m.l, y:y+bh*0.2, width:w, height:bh*0.6, rx:4,
+      fill:d.color || COL.primary, opacity:.9}, g);
+    tx(g, m.l+w+7, y+bh*0.62, d.text != null ? d.text : fmt(d.v), "ax-t");
+    const html = d.tip || `<b>${esc(d.label)}</b><br>${fmt(d.v)}`;
+    [rect, g].forEach(n => {
+      n.onmousemove = ev => showTip(html, ev);
+      n.onmouseleave = hideTip;
+      if(d.onClick){ n.onclick = d.onClick; n.style.cursor = "pointer"; }
+    });
+  });
+  return H;
+}
+
+/* ============================================================
+   通用图表：折线
+   ============================================================ */
+function line(svg, pts, opt){
+  const H = opt.h || 260;
+  const {W} = setup(svg, H);
+  const m = {t:14, r:opt.right||40, b:30, l:opt.left||46};
+  const iw = W-m.l-m.r, ih = H-m.t-m.b;
+  const xs = pts.map(p=>p.x), ys = pts.map(p=>p.y);
+  const x0 = opt.x0!=null?opt.x0:Math.min(...xs), x1 = opt.x1!=null?opt.x1:Math.max(...xs);
+  const y0 = opt.y0!=null?opt.y0:0, y1 = opt.y1!=null?opt.y1:Math.max(...ys)*1.08 || 1;
+  const X = v => m.l + (v-x0)/((x1-x0)||1)*iw;
+  const Y = v => m.t + ih - (v-y0)/((y1-y0)||1)*ih;
+
+  ticks(y1, 4).forEach(v => {
+    el("line", {x1:m.l, y1:Y(v), x2:m.l+iw, y2:Y(v), class:"grid-l"}, svg);
+    tx(svg, m.l-8, Y(v)+4, opt.yFmt ? opt.yFmt(v) : fmt(v), "ax-t", "end");
+  });
+  const xStep = Math.ceil(pts.length/8);
+  pts.forEach((p,i) => { if(i%xStep===0 || i===pts.length-1)
+    tx(svg, X(p.x), H-m.b+18, p.xl != null ? p.xl : p.x, "ax-t", "middle"); });
+
+  const d = pts.map((p,i)=>(i?"L":"M")+X(p.x).toFixed(1)+" "+Y(p.y).toFixed(1)).join(" ");
+  if(opt.area){
+    const dd = d + ` L${X(pts[pts.length-1].x)} ${Y(y0)} L${X(pts[0].x)} ${Y(y0)} Z`;
+    el("path", {d:dd, fill:COL.primary, opacity:.07}, svg);
+  }
+  el("path", {d, fill:"none", stroke:opt.color||COL.primary, "stroke-width":2.2,
+    "stroke-linejoin":"round","stroke-linecap":"round"}, svg);
+  pts.forEach(p => {
+    const c = el("circle", {cx:X(p.x), cy:Y(p.y), r:3.4, fill:"#fff",
+      stroke:opt.color||COL.primary, "stroke-width":2, style:"cursor:pointer"}, svg);
+    const html = p.tip || `<b>${p.xl!=null?p.xl:p.x}</b><br>${opt.yName||""} ${opt.yFmt?opt.yFmt(p.y):fmt(p.y)}`;
+    c.onmousemove = ev => showTip(html, ev);
+    c.onmouseleave = hideTip;
+  });
+  return {X, Y, m, iw, ih, H, W};
+}
+
+/* ============================================================
+   通用图表：环形图
+   ============================================================ */
+function donut(svg, data, opt){
+  const H = opt.h || 230;
+  const {W} = setup(svg, H);
+  const cx = W/2, cy = H/2, ro = Math.min(W,H)/2-16, ri = ro*0.62;
+  const total = data.reduce((a,d)=>a+d.v, 0) || 1;
+  let a0 = -Math.PI/2;
+  data.forEach(d => {
+    const a1 = a0 + d.v/total*Math.PI*2;
+    const large = (a1-a0) > Math.PI ? 1 : 0;
+    const p = [
+      `M${cx+ro*Math.cos(a0)} ${cy+ro*Math.sin(a0)}`,
+      `A${ro} ${ro} 0 ${large} 1 ${cx+ro*Math.cos(a1)} ${cy+ro*Math.sin(a1)}`,
+      `L${cx+ri*Math.cos(a1)} ${cy+ri*Math.sin(a1)}`,
+      `A${ri} ${ri} 0 ${large} 0 ${cx+ri*Math.cos(a0)} ${cy+ri*Math.sin(a0)}`, "Z"
+    ].join(" ");
+    const path = el("path", {d:p, fill:d.color, stroke:"#fff", "stroke-width":2}, svg);
+    path.onmousemove = ev => showTip(`<b>${esc(d.label)}</b><br>${d.v.toLocaleString()} 款 · ${pct(d.v/total)}`, ev);
+    path.onmouseleave = hideTip;
+    a0 = a1;
+  });
+  tx(svg, cx, cy-2, opt.center || "", "ax-l", "middle").setAttribute("font-size", 22);
+  tx(svg, cx, cy+20, opt.sub || "", "ax-t", "middle");
+  return H;
+}
+
+/* ============================================================
+   页面一：数据总览
+   ============================================================ */
+function renderOverview(){
+  const A = aggregate(filteredRows());
+  const items = [
+    ["游戏总数", A.n.toLocaleString(), ""],
+    ["评论总数", fmt(A.reviews), ""],
+    ["平均好评率", pct(A.meanPos), "pos"],
+    ["正面评价数量（估算）", fmt(Math.round(A.reviews*(A.meanPos||0))), "pos"],
+    ["负面评价数量（估算）", fmt(Math.round(A.reviews*(1-(A.meanPos||0)))), "neg"],
+  ];
+  document.getElementById("ovKpis").innerHTML = items.map(([l,v,cl]) =>
+    `<div class="kpi"><div class="lab">${l}</div><div class="val ${cl}">${v}</div></div>`).join("");
+
+  hbar(document.getElementById("ovTop"),
+    A.top.map(d => ({label:d.name, v:d.v, color:posColor(d.pos),
+      text:fmt(d.v),
+      tip:`<b>${esc(d.name)}</b><br>评论：${d.v.toLocaleString()}<br>好评率：${pct(d.pos)}`})),
+    {left:210, right:70, h:330});
+
+  hbar(document.getElementById("ovRank"),
+    A.rank.map(d => ({label:d.name, v:d.v*100, color:COL.primary,
+      text:pct(d.v),
+      tip:`<b>${esc(d.name)}</b><br>好评率：${pct(d.v)}<br>评论：${fmt(d.rc)}`})),
+    {left:200, right:64, h:330});
+
+  // 趋势：线（好评占比）+ 柱（样本数）
+  const tr = A.trend;
+  const svg = document.getElementById("ovTrend");
+  const H = 280; const {W} = setup(svg, H);
+  const m = {t:16, r:46, b:30, l:46}, iw = W-m.l-m.r, ih = H-m.t-m.b;
+  if(!tr.length){ tx(svg, W/2, H/2, "当前筛选无数据", "ax-t", "middle"); }
+  else {
+  const maxN = Math.max(...tr.map(d=>d.n));
+  const y0 = 0.4, y1 = 1.0;
+  const X = i => m.l + (i+0.5)/tr.length*iw;
+  const Yp = v => m.t + ih - (v-y0)/(y1-y0)*ih;
+  const Yn = v => m.t + ih - v/maxN*ih;
+  [0.4,0.6,0.8,1.0].forEach(v => {
+    el("line", {x1:m.l, y1:Yp(v), x2:m.l+iw, y2:Yp(v), class:"grid-l"}, svg);
+    tx(svg, m.l-8, Yp(v)+4, (v*100).toFixed(0)+"%", "ax-t", "end");
+  });
+  const bw = iw/tr.length;
+  tr.forEach((d,i) => {
+    const h = m.t+ih-Yn(d.n);
+    const r = el("rect", {x:X(i)-bw*0.32, y:Yn(d.n), width:bw*0.64, height:Math.max(1,h),
+      fill:COL.neutralBar, rx:2}, svg);
+    r.onmousemove = ev => showTip(`<b>${d.y} 年</b><br>发行：${d.n} 款<br>平均好评占比：${pct(d.pos)}`, ev);
+    r.onmouseleave = hideTip;
+  });
+  const pts = tr.filter(d=>d.pos!=null);
+  const dstr = pts.map((d,i)=>(i?"L":"M")+X(tr.indexOf(d)).toFixed(1)+" "+Yp(d.pos).toFixed(1)).join(" ");
+  el("path", {d:dstr, fill:"none", stroke:COL.primary, "stroke-width":2.2, "stroke-linejoin":"round"}, svg);
+  pts.forEach(d => { const i=tr.indexOf(d); const c = el("circle", {cx:X(i), cy:Yp(d.pos), r:3, fill:"#fff",
+      stroke:COL.primary, "stroke-width":2}, svg);
+    c.onmousemove = ev => showTip(`<b>${d.y} 年</b><br>平均好评占比：${pct(d.pos)}<br>样本：${d.n} 款`, ev);
+    c.onmouseleave = hideTip; });
+  tr.forEach((d,i) => { if(i%4===0 || i===tr.length-1) tx(svg, X(i), H-m.b+18, d.y, "ax-t", "middle"); });
+  }
+
+  donut(document.getElementById("ovDonut"),
+    [{label:"好评", v:A.posN, color:COL.pos},
+     {label:"中性", v:A.neuN, color:COL.neu},
+     {label:"差评", v:A.negN, color:COL.neg}],
+    {center:fmt(A.posN+A.neuN+A.negN), sub:"已评分游戏"});
+
+  // 热门游戏评价分布：堆叠横条
+  const hot = A.hot;
+  const svg2 = document.getElementById("ovHot");
+  const H2 = hot.length*44+20;
+  const {W:W2} = setup(svg2, H2);
+  const m2 = {t:6, r:60, b:6, l:150}, iw2 = W2-m2.l-m2.r, ih2 = H2-m2.t-m2.b;
+  const maxTot = Math.max(1, ...hot.map(d=>d.pos+d.neg));
+  const bh2 = ih2/hot.length;
+  hot.forEach((d,i) => {
+    const y = m2.t+i*bh2, tot = d.pos+d.neg;
+    const wp = d.pos/maxTot*iw2, wn = d.neg/maxTot*iw2;
+    tx(svg2, m2.l-10, y+bh2*0.6, d.name, "ax-l", "end");
+    const r1 = el("rect", {x:m2.l, y:y+bh2*0.18, width:Math.max(1,wp), height:bh2*0.64, fill:COL.pos, rx:3}, svg2);
+    const r2 = el("rect", {x:m2.l+wp, y:y+bh2*0.18, width:Math.max(1,wn), height:bh2*0.64, fill:COL.neg, rx:3}, svg2);
+    tx(svg2, m2.l+wp+wn+7, y+bh2*0.6, fmt(tot), "ax-t");
+    [r1,r2].forEach(r=>{
+      r.onmousemove = ev => showTip(`<b>${esc(d.name)}</b><br>好评：${fmt(d.pos)}<br>差评：${fmt(d.neg)}<br>好评率：${pct(d.pos/tot)}`, ev);
+      r.onmouseleave = hideTip;
+    });
+  });
+}
+
+/* ============================================================
+   页面二：游戏评价分析
+   ============================================================ */
+let curGame = null;
+function pickDefaultGame(){
+  const best = R.filter(r=>r[IDX.rc]!=null).sort((a,b)=>b[IDX.rc]-a[IDX.rc])[0];
+  curGame = best || R.find(r=>r[IDX.pos]!=null) || R[0];
+}
+function renderGame(){
+  if(!curGame) pickDefaultGame();
+  const r = curGame, pos = r[IDX.pos], rc = r[IDX.rc], price = r[IDX.price];
+  const posN = rc!=null && pos!=null ? Math.round(rc*pos) : null;
+  const negN = rc!=null && pos!=null ? rc-Math.round(rc*pos) : null;
+
+  document.getElementById("gameHead").innerHTML = `
+    <div class="cover">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+    </div>
+    <div class="meta">
+      <h2>${esc(r[IDX.name])}</h2>
+      <div class="tags">
+        <span class="pill gray">${esc(r[IDX.genre])}</span>
+        ${r[IDX.free] ? '<span class="pill gray">免费</span>' : `<span class="pill gray">${price!=null?price+" €":"价格未知"}</span>`}
+        ${r[IDX.dlc] ? '<span class="pill gray">DLC / 资料片</span>' : ''}
+        ${r[IDX.dev] ? `<span class="pill gray">${esc(r[IDX.dev])}</span>` : ''}
+      </div>
+      <div class="desc">${r[IDX.desc] ? esc(r[IDX.desc]) : "该游戏暂无简介。"}</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lab">总评论数</div><div class="val">${fmt(rc)}</div></div>
+      <div class="stat"><div class="lab">好评率</div><div class="val ${pos>=0.8?'pos':''}">${pct(pos)}</div></div>
+      <div class="stat"><div class="lab">Steam 评价等级</div><div class="val" style="font-size:15px;color:var(--text)">${pos==null?"暂无评分":pos>=0.95?"好评如潮":pos>=0.80?"特别好评":pos>=0.70?"多半好评":pos>=0.40?"褒贬不一":"多半差评"}</div></div>
+    </div>`;
+
+  const ks = [
+    ["好评率", pct(pos), pos>=0.8?"pos":""],
+    ["评论总数", fmt(rc), ""],
+    ["好评数（估算）", fmt(posN), "pos"],
+    ["差评数（估算）", fmt(negN), "neg"],
+    ["Metacritic", r[IDX.meta] != null ? r[IDX.meta] : "—", ""],
+  ];
+  document.getElementById("gameKpis").innerHTML = ks.map(([l,v,cl]) =>
+    `<div class="kpi"><div class="lab">${l}</div><div class="val ${cl}">${v}</div></div>`).join("");
+
+  // 好评/差评拆分
+  const svg = document.getElementById("gSplit");
+  const H = 240; const {W} = setup(svg, H);
+  const m = {t:20, r:20, b:36, l:20}, iw = W-m.l-m.r, bh = 40;
+  const yp = m.t+30, yn = m.t+100;
+  const tot = (posN||0)+(negN||0) || 1;
+  tx(svg, m.l, yp-8, `好评 ${fmt(posN)}`, "ax-l");
+  el("rect", {x:m.l, y:yp, width:iw, height:bh, rx:8, fill:"#EEF1F5"}, svg);
+  el("rect", {x:m.l, y:yp, width:Math.max(2,(posN||0)/tot*iw), height:bh, rx:8, fill:COL.pos}, svg);
+  tx(svg, m.l, yn-8, `差评 ${fmt(negN)}`, "ax-l");
+  el("rect", {x:m.l, y:yn, width:iw, height:bh, rx:8, fill:"#EEF1F5"}, svg);
+  el("rect", {x:m.l, y:yn, width:Math.max(2,(negN||0)/tot*iw), height:bh, rx:8, fill:COL.neg}, svg);
+  tx(svg, m.l+iw, yn+bh+22, `好评率 ${pct(pos)}`, "ax-t", "end");
+
+  // 评价分布：全体好评占比直方 + 该游戏位置
+  const rated = R.filter(x=>x[IDX.pos]!=null).map(x=>x[IDX.pos]);
+  const NB = 20, bc = new Array(NB).fill(0);
+  rated.forEach(p => bc[Math.min(NB-1, Math.floor(p*NB))]++);
+  const svg2 = document.getElementById("gDist");
+  const H2 = 240; const {W:W2} = setup(svg2, H2);
+  const m2 = {t:20, r:16, b:36, l:42}, iw2 = W2-m2.l-m2.r, ih2 = H2-m2.t-m2.b;
+  const maxC = Math.max(...bc);
+  ticks(maxC, 4).forEach(v => { el("line", {x1:m2.l, y1:m2.t+ih2-v/maxC*ih2, x2:m2.l+iw2, y2:m2.t+ih2-v/maxC*ih2, class:"grid-l"}, svg2);
+    tx(svg2, m2.l-8, m2.t+ih2-v/maxC*ih2+4, Math.round(v), "ax-t", "end"); });
+  bc.forEach((c,i) => {
+    const w = iw2/NB, h = c/maxC*ih2;
+    const rc2 = el("rect", {x:m2.l+i*w+1, y:m2.t+ih2-h, width:w-2, height:Math.max(1,h),
+      fill:COL.primary, opacity:.5, rx:2}, svg2);
+    rc2.onmousemove = ev => showTip(`好评率 ${(i*5)}%–${(i+1)*5}%<br>游戏数：${c}`, ev);
+    rc2.onmouseleave = hideTip;
+    if(i%4===0) tx(svg2, m2.l+i*w+w/2, H2-m2.b+16, (i*5)+"%", "ax-t", "middle");
+  });
+  if(pos!=null){
+    const x = m2.l + pos*iw2;
+    el("line", {x1:x, y1:m2.t, x2:x, y2:m2.t+ih2, stroke:COL.steam, "stroke-width":2, "stroke-dasharray":"5 3"}, svg2);
+    tx(svg2, x+5, m2.t+12, "本游戏 "+pct(pos), "ax-l").setAttribute("fill", COL.steam);
+  }
+  tx(svg2, m2.l, H2-4, "注：源数据的好评率已离散化为 90% / 80% / 95% 等等级，故柱状集中", "ax-t");
+
+  // 同类型游戏按年份的评论数中位数 + 本游戏
+  const genre = r[IDX.genre];
+  const same = R.filter(x => x[IDX.genre]===genre && x[IDX.rc]!=null);
+  const ysvg = document.getElementById("gYear");
+  const H3 = 250; const {W:W3} = setup(ysvg, H3);
+  const m3 = {t:16, r:20, b:30, l:52}, iw3 = W3-m3.l-m3.r, ih3 = H3-m3.t-m3.b;
+  const yrs = [2005,2010,2015,2018,2020,2021,2022,2023];
+  const medByYear = yrs.map(y => {
+    const vals = same.filter(x=>x[IDX.year]===y).map(x=>x[IDX.rc]).sort((a,b)=>a-b);
+    return {y, v: vals.length ? vals[Math.floor(vals.length/2)] : 0, n: vals.length};
+  });
+  const maxV = Math.max(...medByYear.map(d=>d.v), 1);
+  ticks(maxV, 4).forEach(v => { el("line", {x1:m3.l, y1:m3.t+ih3-v/maxV*ih3, x2:m3.l+iw3, y2:m3.t+ih3-v/maxV*ih3, class:"grid-l"}, ysvg);
+    tx(ysvg, m3.l-8, m3.t+ih3-v/maxV*ih3+4, fmt(v), "ax-t", "end"); });
+  const bw3 = iw3/yrs.length;
+  medByYear.forEach((d,i) => {
+    const h = d.v/maxV*ih3;
+    const rr = el("rect", {x:m3.l+i*bw3+bw3*0.22, y:m3.t+ih3-h, width:bw3*0.56, height:Math.max(1,h),
+      fill: r[IDX.year]===d.y ? COL.primary : "#BFD4FF", rx:3}, ysvg);
+    rr.onmousemove = ev => showTip(`<b>${d.y} 年</b><br>${esc(genre)} 评论中位数：${fmt(d.v)}<br>样本：${d.n} 款`, ev);
+    rr.onmouseleave = hideTip;
+    tx(ysvg, m3.l+i*bw3+bw3/2, H3-m3.b+16, d.y, "ax-t", "middle");
+  });
+
+  // 各年代平均好评率
+  const eraMap = [["1984–2009", 0, 2009], ["2010–2014", 2010, 2014], ["2015–2019", 2015, 2019], ["2020–2023", 2020, 2023]];
+  const era = eraMap.map(([lab,a,b]) => {
+    const xs = same.filter(x=>x[IDX.year]>=a && x[IDX.year]<=b && x[IDX.pos]!=null).map(x=>x[IDX.pos]);
+    return {label:lab, v: xs.length ? xs.reduce((p,q)=>p+q,0)/xs.length : 0, n: xs.length};
+  });
+  hbar(document.getElementById("gEra"),
+    era.map(d => ({label:d.label, v:d.v*100, color:COL.primary, text:pct(d.v),
+      tip:`<b>${d.label}</b><br>平均好评占比：${pct(d.v)}<br>样本：${d.n} 款`})),
+    {left:86, right:52, h:250});
+}
+
+/* ============================================================
+   页面三：评价趋势分析
+   ============================================================ */
+function renderTrend(){
+  const A = aggregate(filteredRows());
+  const metric = document.getElementById("trendMetric").value;
+  const hint = document.getElementById("trendHint");
+  hint.textContent = metric==="pos" ? "折线 = 平均好评占比，柱 = 当年发行数量（2000 年起）"
+    : metric==="rev" ? "折线 = 评论数中位数，柱 = 当年发行数量（2000 年起）"
+    : "折线 = 发行数量，柱 = 当年发行数量（2000 年起）";
+
+  const yrs = [];
+  for(let y=2000; y<=2023; y++){
+    const xs = R.filter(r=>r[IDX.year]===y);
+    const rated = xs.filter(r=>r[IDX.pos]!=null);
+    const revs = xs.filter(r=>r[IDX.rc]!=null).map(r=>r[IDX.rc]).sort((a,b)=>a-b);
+    yrs.push({y, n:xs.length, pos: rated.length?rated.reduce((a,r)=>a+r[IDX.pos],0)/rated.length:null,
+      rev: revs.length?revs[Math.floor(revs.length/2)]:null});
+  }
+  const vals = yrs.map(d=>d[metric]).filter(v=>v!=null);
+  const yMax = metric==="pos" ? 1 : metric==="rev" ? Math.max(...vals) : Math.max(...yrs.map(d=>d.n));
+  const y0 = metric==="pos" ? 0.4 : 0;
+
+  const svg = document.getElementById("tYear");
+  const H = 300; const {W} = setup(svg, H);
+  const m = {t:16, r:56, b:30, l:48}, iw = W-m.l-m.r, ih = H-m.t-m.b;
+  const X = i => m.l + (i+0.5)/yrs.length*iw;
+  const Y = v => m.t + ih - (v-y0)/((yMax-y0)||1)*ih;
+  const maxN = Math.max(...yrs.map(d=>d.n));
+  const Yn = v => m.t + ih - v/maxN*ih;
+  ticks(yMax, 4).forEach(v => {
+    el("line", {x1:m.l, y1:Y(v), x2:m.l+iw, y2:Y(v), class:"grid-l"}, svg);
+    tx(svg, m.l-8, Y(v)+4, metric==="pos" ? (v*100).toFixed(0)+"%" : fmt(v), "ax-t", "end");
+  });
+  const bw = iw/yrs.length;
+  yrs.forEach((d,i) => {
+    const r = el("rect", {x:X(i)-bw*0.3, y:Yn(d.n), width:bw*0.6, height:Math.max(1,m.t+ih-Yn(d.n)),
+      fill:COL.neutralBar, rx:2}, svg);
+    r.onmousemove = ev => showTip(`<b>${d.y} 年</b><br>发行：${d.n} 款<br>平均好评占比：${pct(d.pos)}<br>评论中位数：${fmt(d.rev)}`, ev);
+    r.onmouseleave = hideTip;
+    if(i%3===0 || i===yrs.length-1) tx(svg, X(i), H-m.b+18, d.y, "ax-t", "middle");
+  });
+  const pts = yrs.filter(d=>d[metric]!=null);
+  const dstr = yrs.map((d,i)=> d[metric]==null ? "" : null).filter(Boolean);
+  const dd = yrs.map((d,i)=> d[metric]==null ? null : `${X(i).toFixed(1)} ${Y(d[metric]).toFixed(1)}`).filter(Boolean);
+  el("path", {d:"M"+dd.join(" L"), fill:"none", stroke:COL.primary, "stroke-width":2.2, "stroke-linejoin":"round"}, svg);
+  yrs.forEach((d,i) => { if(d[metric]==null) return;
+    const c = el("circle", {cx:X(i), cy:Y(d[metric]), r:3, fill:"#fff", stroke:COL.primary, "stroke-width":2}, svg);
+    c.onmousemove = ev => showTip(`<b>${d.y} 年</b><br>${metric==="pos"?"平均好评占比："+pct(d.pos):metric==="rev"?"评论中位数："+fmt(d.rev):"发行数量："+d.n}`, ev);
+    c.onmouseleave = hideTip; });
+
+  // 年代概览
+  const eras = [["1984–2009",0,2009],["2010–2014",2010,2014],["2015–2019",2015,2019],["2020–2023",2020,2023]];
+  hbar(document.getElementById("tEra"),
+    eras.map(([lab,a,b]) => { const xs = R.filter(r=>r[IDX.year]>=a && r[IDX.year]<=b);
+      const rated = xs.filter(r=>r[IDX.pos]!=null);
+      const v = rated.length ? rated.reduce((p,q)=>p+q[IDX.pos],0)/rated.length : 0;
+      return {label:lab, v:v*100, color:COL.primary, text:pct(v)+" · "+xs.length+" 款",
+        tip:`<b>${lab}</b><br>游戏数：${xs.length}<br>平均好评占比：${pct(v)}`}; }),
+    {left:96, right:110, h:250});
+
+  hbar(document.getElementById("tBand"),
+    A.band.filter(d=>d.pos!=null).map(d => ({label:d.band, v:d.pos*100, color:posColor(d.pos),
+      text:pct(d.pos),
+      tip:`<b>${d.band}</b><br>游戏数：${d.n}<br>平均好评占比：${pct(d.pos)}<br>评论中位数：${fmt(d.rev)}`})),
+    {left:76, right:54, h:300});
+
+  hbar(document.getElementById("tGenre"),
+    A.genre.filter(d=>d.n>=80 && d.pos!=null).map(d => ({label:d.name, v:d.pos*100, color:posColor(d.pos),
+      text:pct(d.pos),
+      tip:`<b>${esc(d.name)}</b><br>游戏数：${d.n}<br>平均好评占比：${pct(d.pos)}<br>价格中位数：${d.price}€`})),
+    {left:132, right:54, h:300});
+}
+
+/* ============================================================
+   页面四：多游戏对比
+   ============================================================ */
+let cmpSel = [];
+let cmpPool = null;
+function cmpPoolRows(){
+  return R.filter(r=>r[IDX.rc]!=null && r[IDX.pos]!=null)
+    .sort((a,b)=>b[IDX.rc]-a[IDX.rc]).slice(0, 18);
+}
+/* 只初始化一次：默认选中评论最多的三款 */
+function initCompare(){
+  cmpPool = cmpPoolRows();
+  if(!cmpSel.length) cmpSel = cmpPool.slice(0,3).map(r=>r[IDX.id]);
+}
+/* 渲染选择器按钮（不重置选择） */
+function renderPicker(){
+  const box = document.getElementById("cmpPicker");
+  const full = cmpSel.length >= 5;
+  box.innerHTML = cmpPool.map(r => {
+    const on = cmpSel.includes(r[IDX.id]);
+    const dis = !on && full;
+    return `<button class="pick" data-id="${r[IDX.id]}" aria-pressed="${on}" aria-disabled="${dis}">
+      <i style="background:${posColor(r[IDX.pos])}"></i>${esc(r[IDX.name].slice(0,26))}</button>`;
+  }).join("");
+  box.querySelectorAll(".pick").forEach(btn => btn.onclick = () => {
+    const id = +btn.dataset.id;
+    if(cmpSel.includes(id)) cmpSel = cmpSel.filter(x=>x!==id);
+    else {
+      if(cmpSel.length >= 5) return;   // 最多 5 款
+      cmpSel.push(id);
+    }
+    renderPicker(); renderCompare();    // 重绘按钮与图表，保留用户的选择
+  });
+}
+function refreshCompare(){ initCompare(); renderPicker(); renderCompare(); }
+function cmpRows(){ return cmpSel.map(id => R.find(r=>r[IDX.id]===id)).filter(Boolean); }
+function renderCompare(){
+  const sel = cmpRows();
+  const P = [COL.primary, COL.pos, COL.neu, "#7C3AED", "#0891B2"];
+  if(sel.length < 2){ document.getElementById("cmpBar").innerHTML = '<text x="10" y="30" class="empty">请至少选择 2 款游戏</text>'; }
+
+  // 分组柱：好评 / 差评
+  const svg = document.getElementById("cmpBar");
+  const H = 300; const {W} = setup(svg, H);
+  const m = {t:16, r:20, b:46, l:56}, iw = W-m.l-m.r, ih = H-m.t-m.b;
+  const vals = sel.flatMap(r => [Math.round((r[IDX.rc]||0)*(r[IDX.pos]||0)), Math.round((r[IDX.rc]||0)*(1-(r[IDX.pos]||0)))]);
+  const maxV = Math.max(...vals, 1);
+  ticks(maxV, 4).forEach(v => { el("line", {x1:m.l, y1:m.t+ih-v/maxV*ih, x2:m.l+iw, y2:m.t+ih-v/maxV*ih, class:"grid-l"}, svg);
+    tx(svg, m.l-8, m.t+ih-v/maxV*ih+4, fmt(v), "ax-t", "end"); });
+  const gw = iw/Math.max(sel.length,1);
+  sel.forEach((r,i) => {
+    const pn = Math.round((r[IDX.rc]||0)*(r[IDX.pos]||0)), nn = (r[IDX.rc]||0)-pn;
+    const hp = pn/maxV*ih, hn = nn/maxV*ih, bw = gw*0.28;
+    const r1 = el("rect", {x:m.l+i*gw+gw*0.16, y:m.t+ih-hp, width:bw, height:Math.max(1,hp), fill:COL.pos, rx:2}, svg);
+    const r2 = el("rect", {x:m.l+i*gw+gw*0.16+bw+3, y:m.t+ih-hn, width:bw, height:Math.max(1,hn), fill:COL.neg, rx:2}, svg);
+    [r1,r2].forEach(n=>{ n.onmousemove = ev => showTip(`<b>${esc(r[IDX.name])}</b><br>好评：${fmt(pn)}<br>差评：${fmt(nn)}<br>好评率：${pct(r[IDX.pos])}`, ev);
+      n.onmouseleave = hideTip; });
+    tx(svg, m.l+i*gw+gw/2, H-m.b+16, r[IDX.name].slice(0,10), "ax-t", "middle");
+    tx(svg, m.l+i*gw+gw/2, H-m.b+30, r[IDX.name].slice(10,18), "ax-t", "middle");
+  });
+
+  // 好评率/差评率
+  hbar(document.getElementById("cmpRate"),
+    sel.flatMap((r,i) => [
+      {label:r[IDX.name].slice(0,12), v:(r[IDX.pos]||0)*100, color:COL.pos, text:pct(r[IDX.pos]),
+       tip:`<b>${esc(r[IDX.name])}</b><br>好评率：${pct(r[IDX.pos])}`},
+      {label:"　差评率", v:(1-(r[IDX.pos]||0))*100, color:COL.neg, text:pct(1-(r[IDX.pos]||0)),
+       tip:`<b>${esc(r[IDX.name])}</b><br>差评率：${pct(1-(r[IDX.pos]||0))}`}
+    ]),
+    {left:104, right:50, h:Math.max(220, sel.length*2*30)});
+
+  // 表格
+  const tb = document.getElementById("cmpTable");
+  tb.innerHTML = `<thead><tr><th>游戏</th><th class="n">评论</th><th class="n">好评率</th>
+    <th class="n">差评率</th><th class="n">价格</th></tr></thead><tbody>` +
+    sel.map(r => `<tr><td>${esc(r[IDX.name].slice(0,20))}</td>
+      <td class="n">${fmt(r[IDX.rc])}</td>
+      <td class="n" style="color:var(--pos)">${pct(r[IDX.pos])}</td>
+      <td class="n" style="color:var(--neg)">${pct(r[IDX.pos]!=null?1-r[IDX.pos]:null)}</td>
+      <td class="n">${r[IDX.free]?"免费":(r[IDX.price]!=null?r[IDX.price]+"€":"—")}</td></tr>`).join("") +
+    "</tbody>";
+}
+
+/* ============================================================
+   页面五：游戏列表
+   ============================================================ */
+const BR = { q:"", rating:"", sort:"rc", page:1, size:15 };
+function brFiltered(){
+  let rows = R.filter(r => {
+    if(G.genre && r[IDX.genre] !== G.genre) return false;
+    if(!inYear(r[IDX.year])) return false;
+    if(G.q && !(r[IDX.name]+" "+r[IDX.dev]).toLowerCase().includes(G.q)) return false;
+    if(BR.q && !(r[IDX.name]+" "+r[IDX.dev]).toLowerCase().includes(BR.q.toLowerCase())) return false;
+    if(BR.rating === "rated" && r[IDX.pos]==null) return false;
+    if(["pos","neu","neg"].includes(BR.rating) && bucket(r[IDX.pos]) !== BR.rating) return false;
+    return true;
+  });
+  const key = BR.sort==="pos" ? IDX.pos : BR.sort==="name" ? IDX.name : BR.sort==="price" ? IDX.price : IDX.rc;
+  if(BR.sort==="name") rows.sort((a,b)=>a[key].localeCompare(b[key]));
+  else rows.sort((a,b)=>(b[key]??-1)-(a[key]??-1));
+  return rows;
+}
+function renderBrowse(){
+  const rows = brFiltered();
+  const pages = Math.max(1, Math.ceil(rows.length/BR.size));
+  BR.page = Math.min(BR.page, pages);
+  const slice = rows.slice((BR.page-1)*BR.size, BR.page*BR.size);
+  const tb = document.querySelector("#brTable tbody");
+  tb.innerHTML = slice.length ? slice.map(r => `
+    <tr data-id="${r[IDX.id]}" style="cursor:pointer">
+      <td><div style="font-weight:600;color:var(--text)">${esc(r[IDX.name])}</div>
+        <div style="font-size:11px;color:var(--muted)">${esc(r[IDX.dev]||"")}</div></td>
+      <td>${esc(r[IDX.genre])}</td>
+      <td class="n">${r[IDX.free]?"免费":(r[IDX.price]!=null?r[IDX.price]+"€":"—")}</td>
+      <td class="n" style="color:${r[IDX.pos]!=null?posColor(r[IDX.pos]):"var(--muted)"};font-weight:600">${pct(r[IDX.pos])}</td>
+      <td class="n">${fmt(r[IDX.rc])}</td>
+      <td>${bucketPill(r[IDX.pos])}</td>
+      <td class="n">${r[IDX.meta]??"—"}</td>
+      <td>${r[IDX.year]??"—"}</td>
+    </tr>`).join("") : `<tr><td colspan="8"><div class="empty">没有符合条件的游戏</div></td></tr>`;
+  tb.querySelectorAll("tr[data-id]").forEach(tr => tr.onclick = () => {
+    curGame = R.find(r=>r[IDX.id]===+tr.dataset.id);
+    renderGame(); go("game");
+    document.getElementById("gameSearch").value = curGame[IDX.name];
+  });
+
+  const pager = document.getElementById("brPager");
+  const info = `<span class="info">共 ${rows.length.toLocaleString()} 条 · 第 ${BR.page} / ${pages} 页</span>`;
+  let btns = `<button data-p="prev" ${BR.page===1?"disabled":""}>上一页</button>`;
+  const win = [];
+  for(let p=Math.max(1,BR.page-2); p<=Math.min(pages,BR.page+2); p++) win.push(p);
+  if(win[0] > 1) win.unshift(1);
+  if(win[win.length-1] < pages) win.push(pages);
+  let last = 0;
+  win.forEach(p => {
+    if(p-last > 1) btns += `<button disabled>…</button>`;
+    btns += `<button data-p="${p}" class="${p===BR.page?"on":""}">${p}</button>`;
+    last = p;
+  });
+  btns += `<button data-p="next" ${BR.page===pages?"disabled":""}>下一页</button>`;
+  pager.innerHTML = info + btns;
+  pager.querySelectorAll("button[data-p]").forEach(b => b.onclick = () => {
+    const p = b.dataset.p;
+    if(p==="prev") BR.page--;
+    else if(p==="next") BR.page++;
+    else BR.page = +p;
+    renderBrowse();
+  });
+}
+
+/* ============================================================
+   导航与全局筛选
+   ============================================================ */
+const PAGES = {overview:"数据总览", game:"游戏评价分析", trend:"评价趋势分析",
+  compare:"多游戏对比", browse:"游戏列表"};
+function go(name){
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("show", p.id === "page-"+name));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.dataset.page === name));
+  document.getElementById("pageTitle").textContent = PAGES[name] || "";
+  // 仅在数据总览与游戏列表页显示顶部筛选工具
+  document.getElementById("topTools").classList.toggle("hide", !(name==="overview" || name==="browse"));
+  if(name==="overview") renderOverview();
+  if(name==="game") renderGame();
+  if(name==="trend") renderTrend();
+  if(name==="compare"){ refreshCompare(); }
+  if(name==="browse") renderBrowse();
+  window.scrollTo({top:0});
+}
+function currentPage(){
+  return Object.keys(PAGES).find(k => document.getElementById("page-"+k).classList.contains("show")) || "overview";
+}
+/* 顶部全局筛选变化后，重绘当前页 */
+function refresh(){
+  const p = currentPage();
+  if(p==="overview") renderOverview();
+  else if(p==="game") renderGame();
+  else if(p==="trend") renderTrend();
+  else if(p==="compare") refreshCompare();
+  else { BR.page = 1; renderBrowse(); }   // 全局筛选变化后回到第一页
+}
+
+function init(){
+  // 分类选项
+  const genres = [...new Set(R.map(r=>r[IDX.genre]))].sort();
+  const gg = document.getElementById("globalGenre");
+  genres.forEach(g => { const o = document.createElement("option"); o.value=g; o.textContent=g; gg.appendChild(o); });
+  // 更新时间
+  const now = new Date();
+  document.getElementById("updated").innerHTML =
+    `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>` +
+    `数据更新：${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+
+  // 导航
+  document.querySelectorAll("#nav a").forEach(a => a.onclick = () => go(a.dataset.page));
+
+  // 顶部工具栏的全局筛选（搜索框已移除，关键词搜索在各页面内提供）
+  document.getElementById("globalGenre").onchange = e => { G.genre = e.target.value; refresh(); };
+  document.getElementById("globalYear").onchange = e => { G.year = e.target.value; refresh(); };
+
+  // 页面二：搜索
+  const dl = document.getElementById("gameOptions");
+  R.slice().sort((a,b)=>b[IDX.rc]-a[IDX.rc]).slice(0,60).forEach(r => { const o=document.createElement("option"); o.value=r[IDX.name]; dl.appendChild(o); });
+  let t2; document.getElementById("gameSearch").oninput = e => {
+    clearTimeout(t2); t2 = setTimeout(() => {
+      const q = e.target.value.trim().toLowerCase(); if(!q) return;
+      const hit = R.find(r => r[IDX.name].toLowerCase().includes(q));
+      if(hit){ curGame = hit; renderGame(); }
+    }, 200);
+  };
+
+  // 页面三：指标切换
+  document.getElementById("trendMetric").onchange = renderTrend;
+
+  // 页面五：工具
+  let t3; document.getElementById("brSearch").oninput = e => {
+    clearTimeout(t3); t3 = setTimeout(() => { BR.q = e.target.value; BR.page = 1; renderBrowse(); }, 180); };
+  document.getElementById("brRating").onchange = e => { BR.rating = e.target.value; BR.page = 1; renderBrowse(); };
+  document.getElementById("brSort").onchange = e => { BR.sort = e.target.value; BR.page = 1; renderBrowse(); };
+  document.getElementById("brReset").onclick = () => {
+    BR.q = ""; BR.rating = ""; BR.sort = "rc"; BR.page = 1;
+    document.getElementById("brSearch").value = ""; document.getElementById("brRating").value = "";
+    document.getElementById("brSort").value = "rc"; renderBrowse(); };
+
+  // 响应式重绘
+  let t4; window.addEventListener("resize", () => { clearTimeout(t4); t4 = setTimeout(() => {
+    const cur = Object.keys(PAGES).find(k => document.getElementById("page-"+k).classList.contains("show"));
+    go(cur || "overview"); }, 180); });
+
+  pickDefaultGame();
+  go("overview");
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
