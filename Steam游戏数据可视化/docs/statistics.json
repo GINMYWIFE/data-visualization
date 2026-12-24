@@ -1,0 +1,38 @@
+{
+  "total": 10941,
+  "main": 8836,
+  "free": 1190,
+  "score_n": 3719,
+  "review_n": 3719,
+  "price_eur__sentiment_all_score": {
+    "n": 3719,
+    "pearson": -0.035828990909649666,
+    "spearman": 0.014046452838812673
+  },
+  "popularity_log__sentiment_all_score": {
+    "n": 3719,
+    "pearson": 0.18266562780188783,
+    "spearman": 0.1744912705273606
+  },
+  "metacritic_score__sentiment_all_score": {
+    "n": 1239,
+    "pearson": 0.41637334104621576,
+    "spearman": 0.4035756006362923
+  },
+  "free_paid": {
+    "free": {
+      "n": 1190,
+      "score": 3.3727422003284073,
+      "score_n": 609,
+      "reviews": 3193.0,
+      "reviews_n": 609
+    },
+    "numeric": {
+      "n": 7646,
+      "score": 3.7983922829581993,
+      "score_n": 3110,
+      "reviews": 3062.5,
+      "reviews_n": 3110
+    }
+  }
+}
