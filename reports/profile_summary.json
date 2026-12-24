@@ -1,0 +1,424 @@
+{
+  "reviews": {
+    "file": "australian_user_reviews.json",
+    "size_bytes": 26318774,
+    "lines": 25799,
+    "parse_ok": 25799,
+    "record_grain": "1 行 = 1 位用户，reviews 为嵌套评论列表",
+    "user_records": 25799,
+    "total_reviews": 59305,
+    "user_fields": {
+      "user_id": {
+        "types": {
+          "str": 25799
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 25799
+      },
+      "user_url": {
+        "types": {
+          "str": 25799
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 25799
+      },
+      "reviews": {
+        "types": {
+          "list": 25799
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 25799
+      }
+    },
+    "review_fields": {
+      "funny": {
+        "types": {
+          "str": 59305
+        },
+        "missing": 0,
+        "empty": 51154,
+        "total": 59305
+      },
+      "posted": {
+        "types": {
+          "str": 59305
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 59305
+      },
+      "last_edited": {
+        "types": {
+          "str": 59305
+        },
+        "missing": 0,
+        "empty": 53165,
+        "total": 59305
+      },
+      "item_id": {
+        "types": {
+          "str": 59305
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 59305
+      },
+      "helpful": {
+        "types": {
+          "str": 59305
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 59305
+      },
+      "recommend": {
+        "types": {
+          "bool": 59305
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 59305
+      },
+      "review": {
+        "types": {
+          "str": 59305
+        },
+        "missing": 0,
+        "empty": 38,
+        "total": 59305
+      }
+    },
+    "user_key_union": [
+      "reviews",
+      "user_id",
+      "user_url"
+    ],
+    "review_key_union": [
+      "funny",
+      "helpful",
+      "item_id",
+      "last_edited",
+      "posted",
+      "recommend",
+      "review"
+    ],
+    "duplicate_user_ids": 314,
+    "duplicate_reviews": 874,
+    "invalid_user_ids": 0,
+    "invalid_item_ids": 0,
+    "empty_review_texts": 38,
+    "posted_status": {
+      "ok": 49186,
+      "missing_year": 10119
+    },
+    "recommend_dist": {
+      "bool:True": 52473,
+      "bool:False": 6832
+    },
+    "helpful_parsed": 29137,
+    "funny_parsed": 8151,
+    "unique_user_ids": 25485,
+    "unique_item_ids": 3682
+  },
+  "items": {
+    "file": "australian_users_items.json",
+    "size_bytes": 553094816,
+    "lines": 88310,
+    "record_grain": "1 行 = 1 位用户，items 为嵌套游戏交互列表",
+    "user_records": 88310,
+    "total_user_item_records": 5153209,
+    "user_fields": {
+      "user_id": {
+        "types": {
+          "str": 88310
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 88310
+      },
+      "items_count": {
+        "types": {
+          "int": 88310
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 88310
+      },
+      "steam_id": {
+        "types": {
+          "str": 88310
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 88310
+      },
+      "user_url": {
+        "types": {
+          "str": 88310
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 88310
+      },
+      "items": {
+        "types": {
+          "list": 88310
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 88310
+      }
+    },
+    "item_fields": {
+      "item_id": {
+        "types": {
+          "str": 5153209
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 5153209
+      },
+      "item_name": {
+        "types": {
+          "str": 5153209
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 5153209
+      },
+      "playtime_forever": {
+        "types": {
+          "int": 5153209
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 5153209
+      },
+      "playtime_2weeks": {
+        "types": {
+          "int": 5153209
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 5153209
+      }
+    },
+    "user_key_union": [
+      "items",
+      "items_count",
+      "steam_id",
+      "user_id",
+      "user_url"
+    ],
+    "item_key_union": [
+      "item_id",
+      "item_name",
+      "playtime_2weeks",
+      "playtime_forever"
+    ],
+    "duplicate_user_ids": 684,
+    "duplicate_user_item_pairs": 59127,
+    "invalid_user_ids": 0,
+    "invalid_item_ids": 0,
+    "negative_playtime_forever": 0,
+    "negative_playtime_2weeks": 0,
+    "zero_playtime_forever": 1867963,
+    "over_2weeks_limit": 0,
+    "items_count_mismatch_users": 0,
+    "empty_library_records": 16806,
+    "users_with_items": 70912,
+    "unique_user_ids": 87626,
+    "unique_item_ids": 10978,
+    "unique_user_item_pairs": 5094082
+  },
+  "bundles": {
+    "file": "bundle_data.json",
+    "size_bytes": 834266,
+    "lines": 615,
+    "record_grain": "1 行 = 1 个捆绑包，items 为嵌套游戏列表",
+    "bundle_records": 615,
+    "total_bundle_items": 3525,
+    "bundle_fields": {
+      "bundle_final_price": {
+        "types": {
+          "str": 615
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 615
+      },
+      "bundle_url": {
+        "types": {
+          "str": 615
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 615
+      },
+      "bundle_price": {
+        "types": {
+          "str": 615
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 615
+      },
+      "bundle_name": {
+        "types": {
+          "str": 615
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 615
+      },
+      "bundle_id": {
+        "types": {
+          "str": 615
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 615
+      },
+      "items": {
+        "types": {
+          "list": 615
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 615
+      },
+      "bundle_discount": {
+        "types": {
+          "str": 615
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 615
+      }
+    },
+    "item_fields": {
+      "genre": {
+        "types": {
+          "str": 3525
+        },
+        "missing": 0,
+        "empty": 345,
+        "total": 3525
+      },
+      "item_id": {
+        "types": {
+          "str": 3525
+        },
+        "missing": 0,
+        "empty": 10,
+        "total": 3525
+      },
+      "discounted_price": {
+        "types": {
+          "str": 3525
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 3525
+      },
+      "item_url": {
+        "types": {
+          "str": 3525
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 3525
+      },
+      "item_name": {
+        "types": {
+          "str": 3525
+        },
+        "missing": 0,
+        "empty": 0,
+        "total": 3525
+      }
+    },
+    "bundle_key_union": [
+      "bundle_discount",
+      "bundle_final_price",
+      "bundle_id",
+      "bundle_name",
+      "bundle_price",
+      "bundle_url",
+      "items"
+    ],
+    "item_key_union": [
+      "discounted_price",
+      "genre",
+      "item_id",
+      "item_name",
+      "item_url"
+    ],
+    "duplicate_bundle_ids": 0,
+    "duplicate_bundle_item_pairs": 1,
+    "invalid_bundle_ids": 0,
+    "invalid_item_ids": 10,
+    "item_id_status": {
+      "ok": 3501,
+      "empty": 10,
+      "multi": 14
+    },
+    "multi_item_entries": 14,
+    "expanded_links": 41,
+    "price_parsed": 615,
+    "final_price_parsed": 615,
+    "discount_samples": {
+      "10%": 108,
+      "20%": 90,
+      "25%": 82,
+      "15%": 55,
+      "30%": 40,
+      "50%": 34,
+      "0%": 29,
+      "40%": 25,
+      "33%": 19,
+      "35%": 11
+    },
+    "genre_dist": {
+      "Indie": 1785,
+      "Action": 1388,
+      "Adventure": 1168,
+      "Casual": 912,
+      "Strategy": 833,
+      "RPG": 654,
+      "Simulation": 509,
+      "Sports": 263,
+      "Racing": 195,
+      "Free to Play": 109,
+      "Early Access": 56,
+      "Design & Illustration": 48,
+      "Massively Multiplayer": 45,
+      "Software Training": 44,
+      "Utilities": 42,
+      "Photo Editing": 29,
+      "Education": 18,
+      "Animation & Modeling": 15,
+      "Web Publishing": 8,
+      "Audio Production": 7,
+      "Video Production": 1
+    },
+    "unique_bundle_ids": 615,
+    "unique_item_ids": 2819
+  },
+  "relations": {
+    "users_reviews": 25485,
+    "users_items": 87626,
+    "users_overlap": 25481,
+    "users_items_with_library": 70912,
+    "users_overlap_with_library": 22636,
+    "items_review_users_with_library": 22636,
+    "items_reviews": 3682,
+    "items_items": 10978,
+    "items_bundles": 2819,
+    "items_reviews_items_overlap": 3321,
+    "items_reviews_bundles_overlap": 576
+  }
+}

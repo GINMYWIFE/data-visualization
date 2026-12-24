@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "unit": "hours",
+    "playtime_semantics": "australian_users_items.json 的 playtime_forever 为抓取时累计游玩时长快照（分钟换算为小时），不是评论发布时的游玩时长",
+    "buckets": "0-1h, 1-5h, 5-20h, 20-50h, 50-100h, 100-500h, 500h+（左闭右开）",
+    "recommend_rate_note": "推荐率与游玩时长的关系仅基于评论中能匹配到 (user_id, item_id) 交互记录的样本，属于相关性描述，不代表因果"
+  },
+  "overall": {
+    "unit": "hours",
+    "source_field": "australian_users_items.json items[].playtime_forever (minutes -> hours)",
+    "semantics": "抓取时累计游玩时长快照，不是评论发布时游玩时长",
+    "total_user_item_records": 5094082,
+    "valid_playtime_records": 5094082,
+    "zero_playtime_records": 1847730,
+    "zero_playtime_share": 0.3627,
+    "anomaly_records": 0,
+    "mean_hours": 16.5085,
+    "median_hours": 0.5667,
+    "p25_hours": 0.0,
+    "p75_hours": 5.9167,
+    "p90_hours": 26.25,
+    "p99_hours": 298.9167,
+    "max_hours": 10712.8833,
+    "buckets": [
+      {
+        "label": "0-1h",
+        "record_count": 2793213,
+        "share": 0.5483
+      },
+      {
+        "label": "1-5h",
+        "record_count": 926879,
+        "share": 0.182
+      },
+      {
+        "label": "5-20h",
+        "record_count": 751739,
+        "share": 0.1476
+      },
+      {
+        "label": "20-50h",
+        "record_count": 318746,
+        "share": 0.0626
+      },
+      {
+        "label": "50-100h",
+        "record_count": 140564,
+        "share": 0.0276
+      },
+      {
+        "label": "100-500h",
+        "record_count": 136683,
+        "share": 0.0268
+      },
+      {
+        "label": "500h+",
+        "record_count": 26258,
+        "share": 0.0052
+      }
+    ],
+    "bucket_edges_hours": [
+      {
+        "label": "0-1h",
+        "min": 0.0,
+        "max": 1.0
+      },
+      {
+        "label": "1-5h",
+        "min": 1.0,
+        "max": 5.0
+      },
+      {
+        "label": "5-20h",
+        "min": 5.0,
+        "max": 20.0
+      },
+      {
+        "label": "20-50h",
+        "min": 20.0,
+        "max": 50.0
+      },
+      {
+        "label": "50-100h",
+        "min": 50.0,
+        "max": 100.0
+      },
+      {
+        "label": "100-500h",
+        "min": 100.0,
+        "max": 500.0
+      },
+      {
+        "label": "500h+",
+        "min": 500.0,
+        "max": null
+      }
+    ]
+  },
+  "recommend_rate_by_playtime_bucket": {
+    "matched_reviews": 44186,
+    "matched_review_rate": 0.7562,
+    "buckets": [
+      {
+        "bucket": "0-1h",
+        "review_count": 3096,
+        "positive_count": 1999,
+        "negative_count": 1097,
+        "positive_rate": 0.6457,
+        "share_of_matched_reviews": 0.0701
+      },
+      {
+        "bucket": "1-5h",
+        "review_count": 6129,
+        "positive_count": 5077,
+        "negative_count": 1052,
+        "positive_rate": 0.8284,
+        "share_of_matched_reviews": 0.1387
+      },
+      {
+        "bucket": "5-20h",
+        "review_count": 10629,
+        "positive_count": 9605,
+        "negative_count": 1024,
+        "positive_rate": 0.9037,
+        "share_of_matched_reviews": 0.2406
+      },
+      {
+        "bucket": "20-50h",
+        "review_count": 7584,
+        "positive_count": 6997,
+        "negative_count": 587,
+        "positive_rate": 0.9226,
+        "share_of_matched_reviews": 0.1716
+      },
+      {
+        "bucket": "50-100h",
+        "review_count": 4948,
+        "positive_count": 4594,
+        "negative_count": 354,
+        "positive_rate": 0.9285,
+        "share_of_matched_reviews": 0.112
+      },
+      {
+        "bucket": "100-500h",
+        "review_count": 8036,
+        "positive_count": 7479,
+        "negative_count": 557,
+        "positive_rate": 0.9307,
+        "share_of_matched_reviews": 0.1819
+      },
+      {
+        "bucket": "500h+",
+        "review_count": 3764,
+        "positive_count": 3518,
+        "negative_count": 246,
+        "positive_rate": 0.9346,
+        "share_of_matched_reviews": 0.0852
+      }
+    ],
+    "no_playtime_record_reviews": {
+      "review_count": 14245,
+      "positive_count": 12423,
+      "positive_rate": 0.8721
+    },
+    "zero_playtime_reviews": {
+      "review_count": 87,
+      "positive_count": 82,
+      "positive_rate": 0.9425
+    },
+    "pearson_corr_hours_vs_recommend": 0.0568,
+    "semantics": "游玩时长为抓取时累计快照（小时），不是评论发布时游玩时长；该关系为相关性描述，不代表因果。"
+  },
+  "user_behavior": {
+    "users_with_library": 70912,
+    "avg_games_per_user": 71.8367,
+    "median_games_per_user": 40.0,
+    "avg_total_playtime_hours_per_user": 1185.9159,
+    "median_total_playtime_hours_per_user": 736.19,
+    "library_size_distribution": [
+      {
+        "label": "1-5",
+        "user_count": 9177,
+        "share": 0.1294
+      },
+      {
+        "label": "6-20",
+        "user_count": 13953,
+        "share": 0.1968
+      },
+      {
+        "label": "21-50",
+        "user_count": 17616,
+        "share": 0.2484
+      },
+      {
+        "label": "51-100",
+        "user_count": 15308,
+        "share": 0.2159
+      },
+      {
+        "label": "101-300",
+        "user_count": 12757,
+        "share": 0.1799
+      },
+      {
+        "label": "300+",
+        "user_count": 2101,
+        "share": 0.0296
+      }
+    ],
+    "user_total_playtime_distribution": [
+      {
+        "label": "0",
+        "user_count": 2509,
+        "share": 0.0354
+      },
+      {
+        "label": "0-10h",
+        "user_count": 3251,
+        "share": 0.0458
+      },
+      {
+        "label": "10-50h",
+        "user_count": 4115,
+        "share": 0.058
+      },
+      {
+        "label": "50-200h",
+        "user_count": 8232,
+        "share": 0.1161
+      },
+      {
+        "label": "200-1000h",
+        "user_count": 23481,
+        "share": 0.3311
+      },
+      {
+        "label": "1000h+",
+        "user_count": 29324,
+        "share": 0.4135
+      }
+    ],
+    "review_users": 25458,
+    "avg_reviews_per_review_user": 2.2952,
+    "median_reviews_per_review_user": 1.0,
+    "max_reviews_by_one_user": 10,
+    "review_count_distribution": [
+      {
+        "label": "1",
+        "user_count": 13529,
+        "share": 0.5314
+      },
+      {
+        "label": "2-3",
+        "user_count": 7158,
+        "share": 0.2812
+      },
+      {
+        "label": "4-5",
+        "user_count": 2479,
+        "share": 0.0974
+      },
+      {
+        "label": "6-10",
+        "user_count": 2292,
+        "share": 0.09
+      }
+    ],
+    "top_reviewers": [
+      {
+        "user_id": "2sBs",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198007799026",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198029064257",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198029634836",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198031290502",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198036921706",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198055372428",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198060201321",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198060787863",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198062267241",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198062484829",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198063951820",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198064484479",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198064936176",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198064948275",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198065432608",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198072949124",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198073958869",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198074621665",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      },
+      {
+        "user_id": "76561198080345478",
+        "review_count": 10,
+        "games_reviewed": 10,
+        "positive_rate": 1.0
+      }
+    ],
+    "review_users_in_library_count": 22613
+  }
+}

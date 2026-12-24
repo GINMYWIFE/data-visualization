@@ -1,0 +1,1817 @@
+{
+  "meta": {
+    "top_n": 100,
+    "weight_formula": "count / max_count（最大词频归一化到 1）",
+    "tokenizer": "regex [a-z][a-z']+ on lowercased text, min length 3, stopwords filtered",
+    "min_token_length": 3,
+    "stopwords_count": 379,
+    "sentiment_basis": "Steam 原始 recommend 标签（True=推荐/正面，False=不推荐/负面）；未使用外部 NLP 情感模型，避免混淆两类判断",
+    "note": "词频基于 Steam 评论英文分词；未做词形还原，单复数视为不同词。"
+  },
+  "words": [
+    {
+      "word": "good",
+      "count": 10559,
+      "weight": 1.0,
+      "doc_frequency": 8568,
+      "positive_count": 9449,
+      "negative_count": 1110
+    },
+    {
+      "word": "fun",
+      "count": 10258,
+      "weight": 0.9715,
+      "doc_frequency": 8456,
+      "positive_count": 9460,
+      "negative_count": 798
+    },
+    {
+      "word": "great",
+      "count": 8968,
+      "weight": 0.8493,
+      "doc_frequency": 7241,
+      "positive_count": 8493,
+      "negative_count": 475
+    },
+    {
+      "word": "best",
+      "count": 5838,
+      "weight": 0.5529,
+      "doc_frequency": 5354,
+      "positive_count": 5621,
+      "negative_count": 217
+    },
+    {
+      "word": "amazing",
+      "count": 3848,
+      "weight": 0.3644,
+      "doc_frequency": 3303,
+      "positive_count": 3716,
+      "negative_count": 132
+    },
+    {
+      "word": "love",
+      "count": 3812,
+      "weight": 0.361,
+      "doc_frequency": 3299,
+      "positive_count": 3647,
+      "negative_count": 165
+    },
+    {
+      "word": "story",
+      "count": 3588,
+      "weight": 0.3398,
+      "doc_frequency": 2560,
+      "positive_count": 3247,
+      "negative_count": 341
+    },
+    {
+      "word": "awesome",
+      "count": 3583,
+      "weight": 0.3393,
+      "doc_frequency": 3033,
+      "positive_count": 3509,
+      "negative_count": 74
+    },
+    {
+      "word": "new",
+      "count": 3331,
+      "weight": 0.3155,
+      "doc_frequency": 2297,
+      "positive_count": 2698,
+      "negative_count": 633
+    },
+    {
+      "word": "gameplay",
+      "count": 3196,
+      "weight": 0.3027,
+      "doc_frequency": 2703,
+      "positive_count": 2743,
+      "negative_count": 453
+    },
+    {
+      "word": "better",
+      "count": 3095,
+      "weight": 0.2931,
+      "doc_frequency": 2666,
+      "positive_count": 2552,
+      "negative_count": 543
+    },
+    {
+      "word": "bad",
+      "count": 2827,
+      "weight": 0.2677,
+      "doc_frequency": 1694,
+      "positive_count": 1393,
+      "negative_count": 1434
+    },
+    {
+      "word": "worth",
+      "count": 2777,
+      "weight": 0.263,
+      "doc_frequency": 2526,
+      "positive_count": 2411,
+      "negative_count": 366
+    },
+    {
+      "word": "graphics",
+      "count": 2553,
+      "weight": 0.2418,
+      "doc_frequency": 2240,
+      "positive_count": 2222,
+      "negative_count": 331
+    },
+    {
+      "word": "free",
+      "count": 2443,
+      "weight": 0.2314,
+      "doc_frequency": 2106,
+      "positive_count": 2115,
+      "negative_count": 328
+    },
+    {
+      "word": "hat",
+      "count": 2231,
+      "weight": 0.2113,
+      "doc_frequency": 195,
+      "positive_count": 2211,
+      "negative_count": 20
+    },
+    {
+      "word": "need",
+      "count": 2012,
+      "weight": 0.1905,
+      "doc_frequency": 1747,
+      "positive_count": 1673,
+      "negative_count": 339
+    },
+    {
+      "word": "find",
+      "count": 1998,
+      "weight": 0.1892,
+      "doc_frequency": 1605,
+      "positive_count": 1659,
+      "negative_count": 339
+    },
+    {
+      "word": "life",
+      "count": 1947,
+      "weight": 0.1844,
+      "doc_frequency": 1628,
+      "positive_count": 1779,
+      "negative_count": 168
+    },
+    {
+      "word": "fps",
+      "count": 1910,
+      "weight": 0.1809,
+      "doc_frequency": 1559,
+      "positive_count": 1657,
+      "negative_count": 253
+    },
+    {
+      "word": "back",
+      "count": 1892,
+      "weight": 0.1792,
+      "doc_frequency": 1599,
+      "positive_count": 1498,
+      "negative_count": 394
+    },
+    {
+      "word": "give",
+      "count": 1840,
+      "weight": 0.1743,
+      "doc_frequency": 1655,
+      "positive_count": 1553,
+      "negative_count": 287
+    },
+    {
+      "word": "world",
+      "count": 1812,
+      "weight": 0.1716,
+      "doc_frequency": 1445,
+      "positive_count": 1658,
+      "negative_count": 154
+    },
+    {
+      "word": "feel",
+      "count": 1808,
+      "weight": 0.1712,
+      "doc_frequency": 1468,
+      "positive_count": 1542,
+      "negative_count": 266
+    },
+    {
+      "word": "different",
+      "count": 1780,
+      "weight": 0.1686,
+      "doc_frequency": 1350,
+      "positive_count": 1598,
+      "negative_count": 182
+    },
+    {
+      "word": "nice",
+      "count": 1703,
+      "weight": 0.1613,
+      "doc_frequency": 1478,
+      "positive_count": 1533,
+      "negative_count": 170
+    },
+    {
+      "word": "hard",
+      "count": 1653,
+      "weight": 0.1565,
+      "doc_frequency": 1464,
+      "positive_count": 1388,
+      "negative_count": 265
+    },
+    {
+      "word": "weapons",
+      "count": 1624,
+      "weight": 0.1538,
+      "doc_frequency": 1233,
+      "positive_count": 1422,
+      "negative_count": 202
+    },
+    {
+      "word": "multiplayer",
+      "count": 1617,
+      "weight": 0.1531,
+      "doc_frequency": 1337,
+      "positive_count": 1415,
+      "negative_count": 202
+    },
+    {
+      "word": "nyan",
+      "count": 1608,
+      "weight": 0.1523,
+      "doc_frequency": 9,
+      "positive_count": 1608,
+      "negative_count": 0
+    },
+    {
+      "word": "far",
+      "count": 1575,
+      "weight": 0.1492,
+      "doc_frequency": 1323,
+      "positive_count": 1345,
+      "negative_count": 230
+    },
+    {
+      "word": "kill",
+      "count": 1546,
+      "weight": 0.1464,
+      "doc_frequency": 1231,
+      "positive_count": 1246,
+      "negative_count": 300
+    },
+    {
+      "word": "experience",
+      "count": 1541,
+      "weight": 0.1459,
+      "doc_frequency": 1287,
+      "positive_count": 1349,
+      "negative_count": 192
+    },
+    {
+      "word": "team",
+      "count": 1528,
+      "weight": 0.1447,
+      "doc_frequency": 1070,
+      "positive_count": 1329,
+      "negative_count": 199
+    },
+    {
+      "word": "dlc",
+      "count": 1516,
+      "weight": 0.1436,
+      "doc_frequency": 947,
+      "positive_count": 1001,
+      "negative_count": 515
+    },
+    {
+      "word": "use",
+      "count": 1505,
+      "weight": 0.1425,
+      "doc_frequency": 1227,
+      "positive_count": 1271,
+      "negative_count": 234
+    },
+    {
+      "word": "start",
+      "count": 1503,
+      "weight": 0.1423,
+      "doc_frequency": 1284,
+      "positive_count": 1207,
+      "negative_count": 296
+    },
+    {
+      "word": "system",
+      "count": 1450,
+      "weight": 0.1373,
+      "doc_frequency": 1116,
+      "positive_count": 1117,
+      "negative_count": 333
+    },
+    {
+      "word": "long",
+      "count": 1444,
+      "weight": 0.1368,
+      "doc_frequency": 1278,
+      "positive_count": 1219,
+      "negative_count": 225
+    },
+    {
+      "word": "level",
+      "count": 1423,
+      "weight": 0.1348,
+      "doc_frequency": 1039,
+      "positive_count": 1164,
+      "negative_count": 259
+    },
+    {
+      "word": "however",
+      "count": 1421,
+      "weight": 0.1346,
+      "doc_frequency": 1118,
+      "positive_count": 1155,
+      "negative_count": 266
+    },
+    {
+      "word": "work",
+      "count": 1413,
+      "weight": 0.1338,
+      "doc_frequency": 1254,
+      "positive_count": 1030,
+      "negative_count": 383
+    },
+    {
+      "word": "getting",
+      "count": 1384,
+      "weight": 0.1311,
+      "doc_frequency": 1251,
+      "positive_count": 1142,
+      "negative_count": 242
+    },
+    {
+      "word": "characters",
+      "count": 1358,
+      "weight": 0.1286,
+      "doc_frequency": 1059,
+      "positive_count": 1215,
+      "negative_count": 143
+    },
+    {
+      "word": "right",
+      "count": 1353,
+      "weight": 0.1281,
+      "doc_frequency": 1191,
+      "positive_count": 1115,
+      "negative_count": 238
+    },
+    {
+      "word": "try",
+      "count": 1350,
+      "weight": 0.1279,
+      "doc_frequency": 1247,
+      "positive_count": 1144,
+      "negative_count": 206
+    },
+    {
+      "word": "run",
+      "count": 1327,
+      "weight": 0.1257,
+      "doc_frequency": 1120,
+      "positive_count": 1046,
+      "negative_count": 281
+    },
+    {
+      "word": "hats",
+      "count": 1315,
+      "weight": 0.1245,
+      "doc_frequency": 391,
+      "positive_count": 1147,
+      "negative_count": 168
+    },
+    {
+      "word": "overall",
+      "count": 1309,
+      "weight": 0.124,
+      "doc_frequency": 1216,
+      "positive_count": 1179,
+      "negative_count": 130
+    },
+    {
+      "word": "combat",
+      "count": 1297,
+      "weight": 0.1228,
+      "doc_frequency": 966,
+      "positive_count": 1120,
+      "negative_count": 177
+    },
+    {
+      "word": "times",
+      "count": 1291,
+      "weight": 0.1223,
+      "doc_frequency": 1150,
+      "positive_count": 1067,
+      "negative_count": 224
+    },
+    {
+      "word": "look",
+      "count": 1277,
+      "weight": 0.1209,
+      "doc_frequency": 1126,
+      "positive_count": 1056,
+      "negative_count": 221
+    },
+    {
+      "word": "enjoy",
+      "count": 1242,
+      "weight": 0.1176,
+      "doc_frequency": 1098,
+      "positive_count": 1096,
+      "negative_count": 146
+    },
+    {
+      "word": "end",
+      "count": 1232,
+      "weight": 0.1167,
+      "doc_frequency": 1029,
+      "positive_count": 1029,
+      "negative_count": 203
+    },
+    {
+      "word": "old",
+      "count": 1213,
+      "weight": 0.1149,
+      "doc_frequency": 1048,
+      "positive_count": 1039,
+      "negative_count": 174
+    },
+    {
+      "word": "enough",
+      "count": 1206,
+      "weight": 0.1142,
+      "doc_frequency": 1052,
+      "positive_count": 986,
+      "negative_count": 220
+    },
+    {
+      "word": "cool",
+      "count": 1194,
+      "weight": 0.1131,
+      "doc_frequency": 1078,
+      "positive_count": 1093,
+      "negative_count": 101
+    },
+    {
+      "word": "community",
+      "count": 1192,
+      "weight": 0.1129,
+      "doc_frequency": 998,
+      "positive_count": 980,
+      "negative_count": 212
+    },
+    {
+      "word": "highly",
+      "count": 1186,
+      "weight": 0.1123,
+      "doc_frequency": 1130,
+      "positive_count": 1144,
+      "negative_count": 42
+    },
+    {
+      "word": "anyone",
+      "count": 1165,
+      "weight": 0.1103,
+      "doc_frequency": 1114,
+      "positive_count": 1029,
+      "negative_count": 136
+    },
+    {
+      "word": "character",
+      "count": 1164,
+      "weight": 0.1102,
+      "doc_frequency": 906,
+      "positive_count": 993,
+      "negative_count": 171
+    },
+    {
+      "word": "keep",
+      "count": 1162,
+      "weight": 0.11,
+      "doc_frequency": 1056,
+      "positive_count": 1000,
+      "negative_count": 162
+    },
+    {
+      "word": "easy",
+      "count": 1157,
+      "weight": 0.1096,
+      "doc_frequency": 1027,
+      "positive_count": 1027,
+      "negative_count": 130
+    },
+    {
+      "word": "looking",
+      "count": 1135,
+      "weight": 0.1075,
+      "doc_frequency": 1015,
+      "positive_count": 983,
+      "negative_count": 152
+    },
+    {
+      "word": "since",
+      "count": 1129,
+      "weight": 0.1069,
+      "doc_frequency": 969,
+      "positive_count": 900,
+      "negative_count": 229
+    },
+    {
+      "word": "another",
+      "count": 1128,
+      "weight": 0.1068,
+      "doc_frequency": 959,
+      "positive_count": 876,
+      "negative_count": 252
+    },
+    {
+      "word": "juego",
+      "count": 1124,
+      "weight": 0.1064,
+      "doc_frequency": 665,
+      "positive_count": 985,
+      "negative_count": 139
+    },
+    {
+      "word": "everyone",
+      "count": 1111,
+      "weight": 0.1052,
+      "doc_frequency": 1028,
+      "positive_count": 1003,
+      "negative_count": 108
+    },
+    {
+      "word": "without",
+      "count": 1094,
+      "weight": 0.1036,
+      "doc_frequency": 983,
+      "positive_count": 885,
+      "negative_count": 209
+    },
+    {
+      "word": "yet",
+      "count": 1087,
+      "weight": 0.1029,
+      "doc_frequency": 999,
+      "positive_count": 937,
+      "negative_count": 150
+    },
+    {
+      "word": "bugs",
+      "count": 1081,
+      "weight": 0.1024,
+      "doc_frequency": 909,
+      "positive_count": 852,
+      "negative_count": 229
+    },
+    {
+      "word": "stuff",
+      "count": 1080,
+      "weight": 0.1023,
+      "doc_frequency": 940,
+      "positive_count": 954,
+      "negative_count": 126
+    },
+    {
+      "word": "real",
+      "count": 1076,
+      "weight": 0.1019,
+      "doc_frequency": 962,
+      "positive_count": 891,
+      "negative_count": 185
+    },
+    {
+      "word": "day",
+      "count": 1060,
+      "weight": 0.1004,
+      "doc_frequency": 883,
+      "positive_count": 901,
+      "negative_count": 159
+    },
+    {
+      "word": "put",
+      "count": 1045,
+      "weight": 0.099,
+      "doc_frequency": 951,
+      "positive_count": 846,
+      "negative_count": 199
+    },
+    {
+      "word": "person",
+      "count": 1039,
+      "weight": 0.0984,
+      "doc_frequency": 895,
+      "positive_count": 923,
+      "negative_count": 116
+    },
+    {
+      "word": "found",
+      "count": 1028,
+      "weight": 0.0974,
+      "doc_frequency": 872,
+      "positive_count": 864,
+      "negative_count": 164
+    },
+    {
+      "word": "super",
+      "count": 1024,
+      "weight": 0.097,
+      "doc_frequency": 547,
+      "positive_count": 967,
+      "negative_count": 57
+    },
+    {
+      "word": "alot",
+      "count": 1019,
+      "weight": 0.0965,
+      "doc_frequency": 870,
+      "positive_count": 897,
+      "negative_count": 122
+    },
+    {
+      "word": "wait",
+      "count": 1017,
+      "weight": 0.0963,
+      "doc_frequency": 939,
+      "positive_count": 827,
+      "negative_count": 190
+    },
+    {
+      "word": "map",
+      "count": 1016,
+      "weight": 0.0962,
+      "doc_frequency": 740,
+      "positive_count": 874,
+      "negative_count": 142
+    },
+    {
+      "word": "die",
+      "count": 1016,
+      "weight": 0.0962,
+      "doc_frequency": 801,
+      "positive_count": 863,
+      "negative_count": 153
+    },
+    {
+      "word": "servers",
+      "count": 1011,
+      "weight": 0.0957,
+      "doc_frequency": 778,
+      "positive_count": 721,
+      "negative_count": 290
+    },
+    {
+      "word": "guns",
+      "count": 1008,
+      "weight": 0.0955,
+      "doc_frequency": 810,
+      "positive_count": 880,
+      "negative_count": 128
+    },
+    {
+      "word": "mode",
+      "count": 985,
+      "weight": 0.0933,
+      "doc_frequency": 743,
+      "positive_count": 850,
+      "negative_count": 135
+    },
+    {
+      "word": "items",
+      "count": 978,
+      "weight": 0.0926,
+      "doc_frequency": 741,
+      "positive_count": 849,
+      "negative_count": 129
+    },
+    {
+      "word": "interesting",
+      "count": 977,
+      "weight": 0.0925,
+      "doc_frequency": 846,
+      "positive_count": 826,
+      "negative_count": 151
+    },
+    {
+      "word": "zombies",
+      "count": 974,
+      "weight": 0.0922,
+      "doc_frequency": 689,
+      "positive_count": 825,
+      "negative_count": 149
+    },
+    {
+      "word": "pay",
+      "count": 968,
+      "weight": 0.0917,
+      "doc_frequency": 807,
+      "positive_count": 591,
+      "negative_count": 377
+    },
+    {
+      "word": "making",
+      "count": 967,
+      "weight": 0.0916,
+      "doc_frequency": 850,
+      "positive_count": 775,
+      "negative_count": 192
+    },
+    {
+      "word": "simple",
+      "count": 963,
+      "weight": 0.0912,
+      "doc_frequency": 837,
+      "positive_count": 864,
+      "negative_count": 99
+    },
+    {
+      "word": "gets",
+      "count": 963,
+      "weight": 0.0912,
+      "doc_frequency": 863,
+      "positive_count": 798,
+      "negative_count": 165
+    },
+    {
+      "word": "content",
+      "count": 956,
+      "weight": 0.0905,
+      "doc_frequency": 775,
+      "positive_count": 786,
+      "negative_count": 170
+    },
+    {
+      "word": "survival",
+      "count": 950,
+      "weight": 0.09,
+      "doc_frequency": 770,
+      "positive_count": 853,
+      "negative_count": 97
+    },
+    {
+      "word": "online",
+      "count": 931,
+      "weight": 0.0882,
+      "doc_frequency": 805,
+      "positive_count": 760,
+      "negative_count": 171
+    },
+    {
+      "word": "used",
+      "count": 930,
+      "weight": 0.0881,
+      "doc_frequency": 807,
+      "positive_count": 704,
+      "negative_count": 226
+    },
+    {
+      "word": "early",
+      "count": 925,
+      "weight": 0.0876,
+      "doc_frequency": 776,
+      "positive_count": 744,
+      "negative_count": 181
+    },
+    {
+      "word": "mod",
+      "count": 925,
+      "weight": 0.0876,
+      "doc_frequency": 732,
+      "positive_count": 809,
+      "negative_count": 116
+    },
+    {
+      "word": "maps",
+      "count": 914,
+      "weight": 0.0866,
+      "doc_frequency": 719,
+      "positive_count": 821,
+      "negative_count": 93
+    },
+    {
+      "word": "server",
+      "count": 902,
+      "weight": 0.0854,
+      "doc_frequency": 678,
+      "positive_count": 637,
+      "negative_count": 265
+    }
+  ],
+  "positive_words": [
+    {
+      "word": "fun",
+      "count": 9460,
+      "doc_frequency": 7831
+    },
+    {
+      "word": "good",
+      "count": 9449,
+      "doc_frequency": 7730
+    },
+    {
+      "word": "great",
+      "count": 8493,
+      "doc_frequency": 6845
+    },
+    {
+      "word": "best",
+      "count": 5621,
+      "doc_frequency": 5158
+    },
+    {
+      "word": "amazing",
+      "count": 3716,
+      "doc_frequency": 3190
+    },
+    {
+      "word": "love",
+      "count": 3647,
+      "doc_frequency": 3146
+    },
+    {
+      "word": "awesome",
+      "count": 3509,
+      "doc_frequency": 2964
+    },
+    {
+      "word": "story",
+      "count": 3247,
+      "doc_frequency": 2331
+    },
+    {
+      "word": "gameplay",
+      "count": 2743,
+      "doc_frequency": 2331
+    },
+    {
+      "word": "new",
+      "count": 2698,
+      "doc_frequency": 1956
+    },
+    {
+      "word": "better",
+      "count": 2552,
+      "doc_frequency": 2220
+    },
+    {
+      "word": "worth",
+      "count": 2411,
+      "doc_frequency": 2214
+    },
+    {
+      "word": "graphics",
+      "count": 2222,
+      "doc_frequency": 1960
+    },
+    {
+      "word": "hat",
+      "count": 2211,
+      "doc_frequency": 177
+    },
+    {
+      "word": "free",
+      "count": 2115,
+      "doc_frequency": 1822
+    },
+    {
+      "word": "life",
+      "count": 1779,
+      "doc_frequency": 1482
+    },
+    {
+      "word": "need",
+      "count": 1673,
+      "doc_frequency": 1454
+    },
+    {
+      "word": "find",
+      "count": 1659,
+      "doc_frequency": 1336
+    },
+    {
+      "word": "world",
+      "count": 1658,
+      "doc_frequency": 1323
+    },
+    {
+      "word": "fps",
+      "count": 1657,
+      "doc_frequency": 1379
+    },
+    {
+      "word": "nyan",
+      "count": 1608,
+      "doc_frequency": 9
+    },
+    {
+      "word": "different",
+      "count": 1598,
+      "doc_frequency": 1204
+    },
+    {
+      "word": "give",
+      "count": 1553,
+      "doc_frequency": 1400
+    },
+    {
+      "word": "feel",
+      "count": 1542,
+      "doc_frequency": 1259
+    },
+    {
+      "word": "nice",
+      "count": 1533,
+      "doc_frequency": 1331
+    },
+    {
+      "word": "back",
+      "count": 1498,
+      "doc_frequency": 1266
+    },
+    {
+      "word": "weapons",
+      "count": 1422,
+      "doc_frequency": 1079
+    },
+    {
+      "word": "multiplayer",
+      "count": 1415,
+      "doc_frequency": 1180
+    },
+    {
+      "word": "bad",
+      "count": 1393,
+      "doc_frequency": 1194
+    },
+    {
+      "word": "hard",
+      "count": 1388,
+      "doc_frequency": 1233
+    },
+    {
+      "word": "experience",
+      "count": 1349,
+      "doc_frequency": 1139
+    },
+    {
+      "word": "far",
+      "count": 1345,
+      "doc_frequency": 1130
+    },
+    {
+      "word": "team",
+      "count": 1329,
+      "doc_frequency": 933
+    },
+    {
+      "word": "use",
+      "count": 1271,
+      "doc_frequency": 1031
+    },
+    {
+      "word": "kill",
+      "count": 1246,
+      "doc_frequency": 1049
+    },
+    {
+      "word": "long",
+      "count": 1219,
+      "doc_frequency": 1081
+    },
+    {
+      "word": "characters",
+      "count": 1215,
+      "doc_frequency": 952
+    },
+    {
+      "word": "start",
+      "count": 1207,
+      "doc_frequency": 1035
+    },
+    {
+      "word": "overall",
+      "count": 1179,
+      "doc_frequency": 1090
+    },
+    {
+      "word": "level",
+      "count": 1164,
+      "doc_frequency": 864
+    },
+    {
+      "word": "however",
+      "count": 1155,
+      "doc_frequency": 914
+    },
+    {
+      "word": "hats",
+      "count": 1147,
+      "doc_frequency": 361
+    },
+    {
+      "word": "try",
+      "count": 1144,
+      "doc_frequency": 1063
+    },
+    {
+      "word": "highly",
+      "count": 1144,
+      "doc_frequency": 1091
+    },
+    {
+      "word": "getting",
+      "count": 1142,
+      "doc_frequency": 1041
+    },
+    {
+      "word": "combat",
+      "count": 1120,
+      "doc_frequency": 842
+    },
+    {
+      "word": "system",
+      "count": 1117,
+      "doc_frequency": 868
+    },
+    {
+      "word": "right",
+      "count": 1115,
+      "doc_frequency": 992
+    },
+    {
+      "word": "enjoy",
+      "count": 1096,
+      "doc_frequency": 971
+    },
+    {
+      "word": "cool",
+      "count": 1093,
+      "doc_frequency": 988
+    },
+    {
+      "word": "times",
+      "count": 1067,
+      "doc_frequency": 955
+    },
+    {
+      "word": "look",
+      "count": 1056,
+      "doc_frequency": 944
+    },
+    {
+      "word": "run",
+      "count": 1046,
+      "doc_frequency": 897
+    },
+    {
+      "word": "old",
+      "count": 1039,
+      "doc_frequency": 898
+    },
+    {
+      "word": "work",
+      "count": 1030,
+      "doc_frequency": 926
+    },
+    {
+      "word": "end",
+      "count": 1029,
+      "doc_frequency": 852
+    },
+    {
+      "word": "anyone",
+      "count": 1029,
+      "doc_frequency": 985
+    },
+    {
+      "word": "easy",
+      "count": 1027,
+      "doc_frequency": 918
+    },
+    {
+      "word": "everyone",
+      "count": 1003,
+      "doc_frequency": 931
+    },
+    {
+      "word": "dlc",
+      "count": 1001,
+      "doc_frequency": 733
+    },
+    {
+      "word": "keep",
+      "count": 1000,
+      "doc_frequency": 910
+    },
+    {
+      "word": "character",
+      "count": 993,
+      "doc_frequency": 778
+    },
+    {
+      "word": "enough",
+      "count": 986,
+      "doc_frequency": 864
+    },
+    {
+      "word": "juego",
+      "count": 985,
+      "doc_frequency": 599
+    },
+    {
+      "word": "looking",
+      "count": 983,
+      "doc_frequency": 879
+    },
+    {
+      "word": "community",
+      "count": 980,
+      "doc_frequency": 825
+    },
+    {
+      "word": "super",
+      "count": 967,
+      "doc_frequency": 497
+    },
+    {
+      "word": "stuff",
+      "count": 954,
+      "doc_frequency": 821
+    },
+    {
+      "word": "yet",
+      "count": 937,
+      "doc_frequency": 865
+    },
+    {
+      "word": "person",
+      "count": 923,
+      "doc_frequency": 804
+    },
+    {
+      "word": "day",
+      "count": 901,
+      "doc_frequency": 754
+    },
+    {
+      "word": "since",
+      "count": 900,
+      "doc_frequency": 778
+    },
+    {
+      "word": "alot",
+      "count": 897,
+      "doc_frequency": 771
+    },
+    {
+      "word": "real",
+      "count": 891,
+      "doc_frequency": 803
+    },
+    {
+      "word": "without",
+      "count": 885,
+      "doc_frequency": 793
+    },
+    {
+      "word": "guns",
+      "count": 880,
+      "doc_frequency": 712
+    },
+    {
+      "word": "another",
+      "count": 876,
+      "doc_frequency": 744
+    },
+    {
+      "word": "map",
+      "count": 874,
+      "doc_frequency": 621
+    },
+    {
+      "word": "simple",
+      "count": 864,
+      "doc_frequency": 750
+    },
+    {
+      "word": "found",
+      "count": 864,
+      "doc_frequency": 729
+    },
+    {
+      "word": "die",
+      "count": 863,
+      "doc_frequency": 680
+    },
+    {
+      "word": "survival",
+      "count": 853,
+      "doc_frequency": 697
+    },
+    {
+      "word": "bugs",
+      "count": 852,
+      "doc_frequency": 724
+    },
+    {
+      "word": "mode",
+      "count": 850,
+      "doc_frequency": 637
+    },
+    {
+      "word": "items",
+      "count": 849,
+      "doc_frequency": 651
+    },
+    {
+      "word": "put",
+      "count": 846,
+      "doc_frequency": 778
+    },
+    {
+      "word": "wait",
+      "count": 827,
+      "doc_frequency": 774
+    },
+    {
+      "word": "interesting",
+      "count": 826,
+      "doc_frequency": 723
+    },
+    {
+      "word": "zombies",
+      "count": 825,
+      "doc_frequency": 585
+    },
+    {
+      "word": "style",
+      "count": 824,
+      "doc_frequency": 738
+    },
+    {
+      "word": "maps",
+      "count": 821,
+      "doc_frequency": 644
+    },
+    {
+      "word": "mod",
+      "count": 809,
+      "doc_frequency": 646
+    },
+    {
+      "word": "shooter",
+      "count": 809,
+      "doc_frequency": 748
+    },
+    {
+      "word": "although",
+      "count": 802,
+      "doc_frequency": 718
+    },
+    {
+      "word": "gets",
+      "count": 798,
+      "doc_frequency": 714
+    },
+    {
+      "word": "action",
+      "count": 795,
+      "doc_frequency": 715
+    },
+    {
+      "word": "content",
+      "count": 786,
+      "doc_frequency": 644
+    },
+    {
+      "word": "making",
+      "count": 775,
+      "doc_frequency": 686
+    },
+    {
+      "word": "zombie",
+      "count": 774,
+      "doc_frequency": 619
+    },
+    {
+      "word": "mods",
+      "count": 774,
+      "doc_frequency": 622
+    }
+  ],
+  "negative_words": [
+    {
+      "word": "bad",
+      "count": 1434,
+      "doc_frequency": 500
+    },
+    {
+      "word": "good",
+      "count": 1110,
+      "doc_frequency": 838
+    },
+    {
+      "word": "fun",
+      "count": 798,
+      "doc_frequency": 625
+    },
+    {
+      "word": "new",
+      "count": 633,
+      "doc_frequency": 341
+    },
+    {
+      "word": "better",
+      "count": 543,
+      "doc_frequency": 446
+    },
+    {
+      "word": "dlc",
+      "count": 515,
+      "doc_frequency": 214
+    },
+    {
+      "word": "great",
+      "count": 475,
+      "doc_frequency": 396
+    },
+    {
+      "word": "gameplay",
+      "count": 453,
+      "doc_frequency": 372
+    },
+    {
+      "word": "update",
+      "count": 402,
+      "doc_frequency": 186
+    },
+    {
+      "word": "back",
+      "count": 394,
+      "doc_frequency": 333
+    },
+    {
+      "word": "work",
+      "count": 383,
+      "doc_frequency": 328
+    },
+    {
+      "word": "pay",
+      "count": 377,
+      "doc_frequency": 297
+    },
+    {
+      "word": "worth",
+      "count": 366,
+      "doc_frequency": 312
+    },
+    {
+      "word": "boring",
+      "count": 357,
+      "doc_frequency": 312
+    },
+    {
+      "word": "story",
+      "count": 341,
+      "doc_frequency": 229
+    },
+    {
+      "word": "find",
+      "count": 339,
+      "doc_frequency": 269
+    },
+    {
+      "word": "need",
+      "count": 339,
+      "doc_frequency": 293
+    },
+    {
+      "word": "system",
+      "count": 333,
+      "doc_frequency": 248
+    },
+    {
+      "word": "graphics",
+      "count": 331,
+      "doc_frequency": 280
+    },
+    {
+      "word": "free",
+      "count": 328,
+      "doc_frequency": 284
+    },
+    {
+      "word": "kill",
+      "count": 300,
+      "doc_frequency": 182
+    },
+    {
+      "word": "fix",
+      "count": 297,
+      "doc_frequency": 246
+    },
+    {
+      "word": "start",
+      "count": 296,
+      "doc_frequency": 249
+    },
+    {
+      "word": "servers",
+      "count": 290,
+      "doc_frequency": 215
+    },
+    {
+      "word": "give",
+      "count": 287,
+      "doc_frequency": 255
+    },
+    {
+      "word": "run",
+      "count": 281,
+      "doc_frequency": 223
+    },
+    {
+      "word": "waste",
+      "count": 276,
+      "doc_frequency": 263
+    },
+    {
+      "word": "worst",
+      "count": 274,
+      "doc_frequency": 241
+    },
+    {
+      "word": "terrible",
+      "count": 269,
+      "doc_frequency": 225
+    },
+    {
+      "word": "feel",
+      "count": 266,
+      "doc_frequency": 209
+    },
+    {
+      "word": "however",
+      "count": 266,
+      "doc_frequency": 204
+    },
+    {
+      "word": "server",
+      "count": 265,
+      "doc_frequency": 183
+    },
+    {
+      "word": "hard",
+      "count": 265,
+      "doc_frequency": 231
+    },
+    {
+      "word": "level",
+      "count": 259,
+      "doc_frequency": 175
+    },
+    {
+      "word": "fps",
+      "count": 253,
+      "doc_frequency": 180
+    },
+    {
+      "word": "another",
+      "count": 252,
+      "doc_frequency": 215
+    },
+    {
+      "word": "getting",
+      "count": 242,
+      "doc_frequency": 210
+    },
+    {
+      "word": "right",
+      "count": 238,
+      "doc_frequency": 199
+    },
+    {
+      "word": "use",
+      "count": 234,
+      "doc_frequency": 196
+    },
+    {
+      "word": "minutes",
+      "count": 232,
+      "doc_frequency": 191
+    },
+    {
+      "word": "far",
+      "count": 230,
+      "doc_frequency": 193
+    },
+    {
+      "word": "bugs",
+      "count": 229,
+      "doc_frequency": 185
+    },
+    {
+      "word": "since",
+      "count": 229,
+      "doc_frequency": 191
+    },
+    {
+      "word": "used",
+      "count": 226,
+      "doc_frequency": 181
+    },
+    {
+      "word": "long",
+      "count": 225,
+      "doc_frequency": 197
+    },
+    {
+      "word": "times",
+      "count": 224,
+      "doc_frequency": 195
+    },
+    {
+      "word": "look",
+      "count": 221,
+      "doc_frequency": 182
+    },
+    {
+      "word": "enough",
+      "count": 220,
+      "doc_frequency": 188
+    },
+    {
+      "word": "best",
+      "count": 217,
+      "doc_frequency": 196
+    },
+    {
+      "word": "win",
+      "count": 216,
+      "doc_frequency": 187
+    },
+    {
+      "word": "community",
+      "count": 212,
+      "doc_frequency": 173
+    },
+    {
+      "word": "problem",
+      "count": 209,
+      "doc_frequency": 172
+    },
+    {
+      "word": "without",
+      "count": 209,
+      "doc_frequency": 190
+    },
+    {
+      "word": "reason",
+      "count": 207,
+      "doc_frequency": 185
+    },
+    {
+      "word": "try",
+      "count": 206,
+      "doc_frequency": 184
+    },
+    {
+      "word": "trying",
+      "count": 203,
+      "doc_frequency": 180
+    },
+    {
+      "word": "end",
+      "count": 203,
+      "doc_frequency": 177
+    },
+    {
+      "word": "multiplayer",
+      "count": 202,
+      "doc_frequency": 157
+    },
+    {
+      "word": "point",
+      "count": 202,
+      "doc_frequency": 175
+    },
+    {
+      "word": "weapons",
+      "count": 202,
+      "doc_frequency": 154
+    },
+    {
+      "word": "unless",
+      "count": 201,
+      "doc_frequency": 180
+    },
+    {
+      "word": "team",
+      "count": 199,
+      "doc_frequency": 137
+    },
+    {
+      "word": "put",
+      "count": 199,
+      "doc_frequency": 173
+    },
+    {
+      "word": "issues",
+      "count": 197,
+      "doc_frequency": 149
+    },
+    {
+      "word": "horrible",
+      "count": 197,
+      "doc_frequency": 176
+    },
+    {
+      "word": "instead",
+      "count": 194,
+      "doc_frequency": 173
+    },
+    {
+      "word": "broken",
+      "count": 193,
+      "doc_frequency": 161
+    },
+    {
+      "word": "making",
+      "count": 192,
+      "doc_frequency": 164
+    },
+    {
+      "word": "experience",
+      "count": 192,
+      "doc_frequency": 148
+    },
+    {
+      "word": "devs",
+      "count": 190,
+      "doc_frequency": 155
+    },
+    {
+      "word": "wait",
+      "count": 190,
+      "doc_frequency": 165
+    },
+    {
+      "word": "overpriced",
+      "count": 190,
+      "doc_frequency": 24
+    },
+    {
+      "word": "crashes",
+      "count": 188,
+      "doc_frequency": 162
+    },
+    {
+      "word": "controls",
+      "count": 187,
+      "doc_frequency": 152
+    },
+    {
+      "word": "developers",
+      "count": 187,
+      "doc_frequency": 155
+    },
+    {
+      "word": "looks",
+      "count": 185,
+      "doc_frequency": 168
+    },
+    {
+      "word": "real",
+      "count": 185,
+      "doc_frequency": 159
+    },
+    {
+      "word": "adds",
+      "count": 184,
+      "doc_frequency": 17
+    },
+    {
+      "word": "away",
+      "count": 182,
+      "doc_frequency": 164
+    },
+    {
+      "word": "different",
+      "count": 182,
+      "doc_frequency": 146
+    },
+    {
+      "word": "early",
+      "count": 181,
+      "doc_frequency": 154
+    },
+    {
+      "word": "combat",
+      "count": 177,
+      "doc_frequency": 124
+    },
+    {
+      "word": "almost",
+      "count": 176,
+      "doc_frequency": 150
+    },
+    {
+      "word": "crap",
+      "count": 175,
+      "doc_frequency": 161
+    },
+    {
+      "word": "old",
+      "count": 174,
+      "doc_frequency": 150
+    },
+    {
+      "word": "seems",
+      "count": 173,
+      "doc_frequency": 157
+    },
+    {
+      "word": "enemies",
+      "count": 173,
+      "doc_frequency": 109
+    },
+    {
+      "word": "character",
+      "count": 171,
+      "doc_frequency": 128
+    },
+    {
+      "word": "online",
+      "count": 171,
+      "doc_frequency": 142
+    },
+    {
+      "word": "nice",
+      "count": 170,
+      "doc_frequency": 147
+    },
+    {
+      "word": "big",
+      "count": 170,
+      "doc_frequency": 153
+    },
+    {
+      "word": "years",
+      "count": 170,
+      "doc_frequency": 141
+    },
+    {
+      "word": "content",
+      "count": 170,
+      "doc_frequency": 131
+    },
+    {
+      "word": "screen",
+      "count": 170,
+      "doc_frequency": 144
+    },
+    {
+      "word": "tried",
+      "count": 169,
+      "doc_frequency": 144
+    },
+    {
+      "word": "please",
+      "count": 168,
+      "doc_frequency": 141
+    },
+    {
+      "word": "hats",
+      "count": 168,
+      "doc_frequency": 30
+    },
+    {
+      "word": "life",
+      "count": 168,
+      "doc_frequency": 146
+    },
+    {
+      "word": "half",
+      "count": 166,
+      "doc_frequency": 140
+    },
+    {
+      "word": "gets",
+      "count": 165,
+      "doc_frequency": 149
+    }
+  ]
+}

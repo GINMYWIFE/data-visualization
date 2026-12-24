@@ -1,0 +1,1500 @@
+{
+  "meta": {
+    "reviews_analyzed": 57550,
+    "reviews_with_tokens": 55445,
+    "positive_reviews_with_tokens": 49041,
+    "negative_reviews_with_tokens": 6404,
+    "reviews_total": 58431,
+    "tokenizer": "regex [a-z][a-z']+ on lowercased text, min length 3, stopwords filtered",
+    "lowercase": true,
+    "html_removed": true,
+    "stopwords_count": 379,
+    "domain_stopwords": [
+      "actually",
+      "also",
+      "always",
+      "anything",
+      "around",
+      "basically",
+      "bit",
+      "bought",
+      "bucks",
+      "buy",
+      "buying",
+      "definitely",
+      "dollars",
+      "even",
+      "ever",
+      "every",
+      "everything",
+      "first",
+      "friend",
+      "friends",
+      "full",
+      "game",
+      "games",
+      "hour",
+      "hours",
+      "ing",
+      "least",
+      "less",
+      "like",
+      "liked",
+      "little",
+      "lot",
+      "lots",
+      "many",
+      "maybe",
+      "money",
+      "more",
+      "most",
+      "much",
+      "never",
+      "nothing",
+      "ok",
+      "okay",
+      "people",
+      "play",
+      "played",
+      "player",
+      "players",
+      "playing",
+      "playtime",
+      "pretty",
+      "price",
+      "probably",
+      "purchase",
+      "purchased",
+      "quite",
+      "really",
+      "recommend",
+      "recommendation",
+      "recommended",
+      "review",
+      "reviews",
+      "second",
+      "someone",
+      "something",
+      "steam",
+      "still",
+      "sure",
+      "thank",
+      "thanks",
+      "thing",
+      "things",
+      "though",
+      "time",
+      "too",
+      "way",
+      "well",
+      "yes"
+    ],
+    "lemmatization": false,
+    "stemming": false,
+    "nlp_sentiment_model": null,
+    "sentiment_basis": "Steam 原始 recommend 标签（True=推荐/正面，False=不推荐/负面）；未使用外部 NLP 情感模型，避免混淆两类判断",
+    "note": "仅统计英文单词词频；数字、表情符号、标点、停用词与领域套话词不进入关键词榜。未做语种识别，评论中的西班牙语/葡萄牙语等拉丁字母词汇（如 excelente、personajes）可能进入关键词榜，属于真实语料特征。区分度关键词额外要求文档频次阈值，避免单个用户刷屏词汇占榜。",
+    "top_n_each_group": 100
+  },
+  "totals": {
+    "total_tokens": 874415,
+    "unique_words": 67000,
+    "positive_tokens": 736506,
+    "negative_tokens": 137909,
+    "avg_tokens_per_review": 15.19,
+    "median_tokens_per_review": 5.0
+  },
+  "top_positive": [
+    {
+      "word": "fun",
+      "count": 9460,
+      "doc_frequency": 7831
+    },
+    {
+      "word": "good",
+      "count": 9449,
+      "doc_frequency": 7730
+    },
+    {
+      "word": "great",
+      "count": 8493,
+      "doc_frequency": 6845
+    },
+    {
+      "word": "best",
+      "count": 5621,
+      "doc_frequency": 5158
+    },
+    {
+      "word": "amazing",
+      "count": 3716,
+      "doc_frequency": 3190
+    },
+    {
+      "word": "love",
+      "count": 3647,
+      "doc_frequency": 3146
+    },
+    {
+      "word": "awesome",
+      "count": 3509,
+      "doc_frequency": 2964
+    },
+    {
+      "word": "story",
+      "count": 3247,
+      "doc_frequency": 2331
+    },
+    {
+      "word": "gameplay",
+      "count": 2743,
+      "doc_frequency": 2331
+    },
+    {
+      "word": "new",
+      "count": 2698,
+      "doc_frequency": 1956
+    },
+    {
+      "word": "better",
+      "count": 2552,
+      "doc_frequency": 2220
+    },
+    {
+      "word": "worth",
+      "count": 2411,
+      "doc_frequency": 2214
+    },
+    {
+      "word": "graphics",
+      "count": 2222,
+      "doc_frequency": 1960
+    },
+    {
+      "word": "hat",
+      "count": 2211,
+      "doc_frequency": 177
+    },
+    {
+      "word": "free",
+      "count": 2115,
+      "doc_frequency": 1822
+    },
+    {
+      "word": "life",
+      "count": 1779,
+      "doc_frequency": 1482
+    },
+    {
+      "word": "need",
+      "count": 1673,
+      "doc_frequency": 1454
+    },
+    {
+      "word": "find",
+      "count": 1659,
+      "doc_frequency": 1336
+    },
+    {
+      "word": "world",
+      "count": 1658,
+      "doc_frequency": 1323
+    },
+    {
+      "word": "fps",
+      "count": 1657,
+      "doc_frequency": 1379
+    },
+    {
+      "word": "nyan",
+      "count": 1608,
+      "doc_frequency": 9
+    },
+    {
+      "word": "different",
+      "count": 1598,
+      "doc_frequency": 1204
+    },
+    {
+      "word": "give",
+      "count": 1553,
+      "doc_frequency": 1400
+    },
+    {
+      "word": "feel",
+      "count": 1542,
+      "doc_frequency": 1259
+    },
+    {
+      "word": "nice",
+      "count": 1533,
+      "doc_frequency": 1331
+    },
+    {
+      "word": "back",
+      "count": 1498,
+      "doc_frequency": 1266
+    },
+    {
+      "word": "weapons",
+      "count": 1422,
+      "doc_frequency": 1079
+    },
+    {
+      "word": "multiplayer",
+      "count": 1415,
+      "doc_frequency": 1180
+    },
+    {
+      "word": "bad",
+      "count": 1393,
+      "doc_frequency": 1194
+    },
+    {
+      "word": "hard",
+      "count": 1388,
+      "doc_frequency": 1233
+    },
+    {
+      "word": "experience",
+      "count": 1349,
+      "doc_frequency": 1139
+    },
+    {
+      "word": "far",
+      "count": 1345,
+      "doc_frequency": 1130
+    },
+    {
+      "word": "team",
+      "count": 1329,
+      "doc_frequency": 933
+    },
+    {
+      "word": "use",
+      "count": 1271,
+      "doc_frequency": 1031
+    },
+    {
+      "word": "kill",
+      "count": 1246,
+      "doc_frequency": 1049
+    },
+    {
+      "word": "long",
+      "count": 1219,
+      "doc_frequency": 1081
+    },
+    {
+      "word": "characters",
+      "count": 1215,
+      "doc_frequency": 952
+    },
+    {
+      "word": "start",
+      "count": 1207,
+      "doc_frequency": 1035
+    },
+    {
+      "word": "overall",
+      "count": 1179,
+      "doc_frequency": 1090
+    },
+    {
+      "word": "level",
+      "count": 1164,
+      "doc_frequency": 864
+    },
+    {
+      "word": "however",
+      "count": 1155,
+      "doc_frequency": 914
+    },
+    {
+      "word": "hats",
+      "count": 1147,
+      "doc_frequency": 361
+    },
+    {
+      "word": "try",
+      "count": 1144,
+      "doc_frequency": 1063
+    },
+    {
+      "word": "highly",
+      "count": 1144,
+      "doc_frequency": 1091
+    },
+    {
+      "word": "getting",
+      "count": 1142,
+      "doc_frequency": 1041
+    },
+    {
+      "word": "combat",
+      "count": 1120,
+      "doc_frequency": 842
+    },
+    {
+      "word": "system",
+      "count": 1117,
+      "doc_frequency": 868
+    },
+    {
+      "word": "right",
+      "count": 1115,
+      "doc_frequency": 992
+    },
+    {
+      "word": "enjoy",
+      "count": 1096,
+      "doc_frequency": 971
+    },
+    {
+      "word": "cool",
+      "count": 1093,
+      "doc_frequency": 988
+    }
+  ],
+  "top_negative": [
+    {
+      "word": "bad",
+      "count": 1434,
+      "doc_frequency": 500
+    },
+    {
+      "word": "good",
+      "count": 1110,
+      "doc_frequency": 838
+    },
+    {
+      "word": "fun",
+      "count": 798,
+      "doc_frequency": 625
+    },
+    {
+      "word": "new",
+      "count": 633,
+      "doc_frequency": 341
+    },
+    {
+      "word": "better",
+      "count": 543,
+      "doc_frequency": 446
+    },
+    {
+      "word": "dlc",
+      "count": 515,
+      "doc_frequency": 214
+    },
+    {
+      "word": "great",
+      "count": 475,
+      "doc_frequency": 396
+    },
+    {
+      "word": "gameplay",
+      "count": 453,
+      "doc_frequency": 372
+    },
+    {
+      "word": "update",
+      "count": 402,
+      "doc_frequency": 186
+    },
+    {
+      "word": "back",
+      "count": 394,
+      "doc_frequency": 333
+    },
+    {
+      "word": "work",
+      "count": 383,
+      "doc_frequency": 328
+    },
+    {
+      "word": "pay",
+      "count": 377,
+      "doc_frequency": 297
+    },
+    {
+      "word": "worth",
+      "count": 366,
+      "doc_frequency": 312
+    },
+    {
+      "word": "boring",
+      "count": 357,
+      "doc_frequency": 312
+    },
+    {
+      "word": "story",
+      "count": 341,
+      "doc_frequency": 229
+    },
+    {
+      "word": "find",
+      "count": 339,
+      "doc_frequency": 269
+    },
+    {
+      "word": "need",
+      "count": 339,
+      "doc_frequency": 293
+    },
+    {
+      "word": "system",
+      "count": 333,
+      "doc_frequency": 248
+    },
+    {
+      "word": "graphics",
+      "count": 331,
+      "doc_frequency": 280
+    },
+    {
+      "word": "free",
+      "count": 328,
+      "doc_frequency": 284
+    },
+    {
+      "word": "kill",
+      "count": 300,
+      "doc_frequency": 182
+    },
+    {
+      "word": "fix",
+      "count": 297,
+      "doc_frequency": 246
+    },
+    {
+      "word": "start",
+      "count": 296,
+      "doc_frequency": 249
+    },
+    {
+      "word": "servers",
+      "count": 290,
+      "doc_frequency": 215
+    },
+    {
+      "word": "give",
+      "count": 287,
+      "doc_frequency": 255
+    },
+    {
+      "word": "run",
+      "count": 281,
+      "doc_frequency": 223
+    },
+    {
+      "word": "waste",
+      "count": 276,
+      "doc_frequency": 263
+    },
+    {
+      "word": "worst",
+      "count": 274,
+      "doc_frequency": 241
+    },
+    {
+      "word": "terrible",
+      "count": 269,
+      "doc_frequency": 225
+    },
+    {
+      "word": "feel",
+      "count": 266,
+      "doc_frequency": 209
+    },
+    {
+      "word": "however",
+      "count": 266,
+      "doc_frequency": 204
+    },
+    {
+      "word": "server",
+      "count": 265,
+      "doc_frequency": 183
+    },
+    {
+      "word": "hard",
+      "count": 265,
+      "doc_frequency": 231
+    },
+    {
+      "word": "level",
+      "count": 259,
+      "doc_frequency": 175
+    },
+    {
+      "word": "fps",
+      "count": 253,
+      "doc_frequency": 180
+    },
+    {
+      "word": "another",
+      "count": 252,
+      "doc_frequency": 215
+    },
+    {
+      "word": "getting",
+      "count": 242,
+      "doc_frequency": 210
+    },
+    {
+      "word": "right",
+      "count": 238,
+      "doc_frequency": 199
+    },
+    {
+      "word": "use",
+      "count": 234,
+      "doc_frequency": 196
+    },
+    {
+      "word": "minutes",
+      "count": 232,
+      "doc_frequency": 191
+    },
+    {
+      "word": "far",
+      "count": 230,
+      "doc_frequency": 193
+    },
+    {
+      "word": "bugs",
+      "count": 229,
+      "doc_frequency": 185
+    },
+    {
+      "word": "since",
+      "count": 229,
+      "doc_frequency": 191
+    },
+    {
+      "word": "used",
+      "count": 226,
+      "doc_frequency": 181
+    },
+    {
+      "word": "long",
+      "count": 225,
+      "doc_frequency": 197
+    },
+    {
+      "word": "times",
+      "count": 224,
+      "doc_frequency": 195
+    },
+    {
+      "word": "look",
+      "count": 221,
+      "doc_frequency": 182
+    },
+    {
+      "word": "enough",
+      "count": 220,
+      "doc_frequency": 188
+    },
+    {
+      "word": "best",
+      "count": 217,
+      "doc_frequency": 196
+    },
+    {
+      "word": "win",
+      "count": 216,
+      "doc_frequency": 187
+    }
+  ],
+  "comparison": {
+    "min_mentions": 30,
+    "min_doc_frequency": 20,
+    "overall_positive_rate": 0.8845,
+    "positive_distinctive": [
+      {
+        "word": "excelente",
+        "total_count": 110,
+        "positive_count": 110,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 106,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 106
+      },
+      {
+        "word": "possibilities",
+        "total_count": 67,
+        "positive_count": 67,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 65,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 65
+      },
+      {
+        "word": "spoil",
+        "total_count": 66,
+        "positive_count": 66,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 64,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 64
+      },
+      {
+        "word": "beauty",
+        "total_count": 68,
+        "positive_count": 68,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 61,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 61
+      },
+      {
+        "word": "sexy",
+        "total_count": 147,
+        "positive_count": 147,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 54,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 54
+      },
+      {
+        "word": "girls",
+        "total_count": 66,
+        "positive_count": 66,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 53,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 53
+      },
+      {
+        "word": "ttt",
+        "total_count": 57,
+        "positive_count": 57,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 52,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 52
+      },
+      {
+        "word": "entretenido",
+        "total_count": 54,
+        "positive_count": 54,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 52,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 52
+      },
+      {
+        "word": "emotions",
+        "total_count": 54,
+        "positive_count": 54,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 51,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 51
+      },
+      {
+        "word": "onde",
+        "total_count": 62,
+        "positive_count": 62,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 48,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 48
+      },
+      {
+        "word": "awesomeness",
+        "total_count": 47,
+        "positive_count": 47,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 46,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 46
+      },
+      {
+        "word": "foes",
+        "total_count": 47,
+        "positive_count": 47,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 46,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 46
+      },
+      {
+        "word": "personajes",
+        "total_count": 52,
+        "positive_count": 52,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 45,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 45
+      },
+      {
+        "word": "relax",
+        "total_count": 47,
+        "positive_count": 47,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 45,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 45
+      },
+      {
+        "word": "goats",
+        "total_count": 61,
+        "positive_count": 61,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 43,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 43
+      },
+      {
+        "word": "colourful",
+        "total_count": 45,
+        "positive_count": 45,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 41,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 41
+      },
+      {
+        "word": "amzing",
+        "total_count": 40,
+        "positive_count": 40,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 40,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 40
+      },
+      {
+        "word": "sonora",
+        "total_count": 44,
+        "positive_count": 44,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 38,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 38
+      },
+      {
+        "word": "replayable",
+        "total_count": 39,
+        "positive_count": 39,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 38,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 38
+      },
+      {
+        "word": "reaction",
+        "total_count": 39,
+        "positive_count": 39,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 38,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 38
+      },
+      {
+        "word": "consequences",
+        "total_count": 39,
+        "positive_count": 39,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 38,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 38
+      },
+      {
+        "word": "funniest",
+        "total_count": 38,
+        "positive_count": 38,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 38,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 38
+      },
+      {
+        "word": "peaceful",
+        "total_count": 38,
+        "positive_count": 38,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 38,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 38
+      },
+      {
+        "word": "jumpscares",
+        "total_count": 49,
+        "positive_count": 49,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 37,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 37
+      },
+      {
+        "word": "conquer",
+        "total_count": 42,
+        "positive_count": 42,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 35,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 35
+      },
+      {
+        "word": "bay",
+        "total_count": 40,
+        "positive_count": 40,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 35,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 35
+      },
+      {
+        "word": "gory",
+        "total_count": 81,
+        "positive_count": 81,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 34,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 34
+      },
+      {
+        "word": "ninjas",
+        "total_count": 38,
+        "positive_count": 38,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 34,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 34
+      },
+      {
+        "word": "git",
+        "total_count": 35,
+        "positive_count": 35,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 34,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 34
+      },
+      {
+        "word": "tima",
+        "total_count": 35,
+        "positive_count": 35,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 34,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 34
+      },
+      {
+        "word": "featuring",
+        "total_count": 34,
+        "positive_count": 34,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 34,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 34
+      },
+      {
+        "word": "agent",
+        "total_count": 38,
+        "positive_count": 38,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 33,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 33
+      },
+      {
+        "word": "eva",
+        "total_count": 36,
+        "positive_count": 36,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 33,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 33
+      },
+      {
+        "word": "plants",
+        "total_count": 36,
+        "positive_count": 36,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 33,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 33
+      },
+      {
+        "word": "portals",
+        "total_count": 36,
+        "positive_count": 36,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 33,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 33
+      },
+      {
+        "word": "seek",
+        "total_count": 33,
+        "positive_count": 33,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 33,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 33
+      },
+      {
+        "word": "friendship",
+        "total_count": 35,
+        "positive_count": 35,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 32,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 32
+      },
+      {
+        "word": "gripping",
+        "total_count": 33,
+        "positive_count": 33,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 32,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 32
+      },
+      {
+        "word": "captivating",
+        "total_count": 33,
+        "positive_count": 33,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 32,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 32
+      },
+      {
+        "word": "recomendable",
+        "total_count": 32,
+        "positive_count": 32,
+        "negative_count": 0,
+        "positive_share_in_mentions": 1.0,
+        "lift_vs_overall_positive_rate": 0.1155,
+        "positive_doc_frequency": 32,
+        "negative_doc_frequency": 0,
+        "doc_frequency_total": 32
+      }
+    ],
+    "negative_distinctive": [
+      {
+        "word": "overpriced",
+        "total_count": 226,
+        "positive_count": 36,
+        "negative_count": 190,
+        "positive_share_in_mentions": 0.1593,
+        "lift_vs_overall_positive_rate": -0.7252,
+        "positive_doc_frequency": 34,
+        "negative_doc_frequency": 24,
+        "doc_frequency_total": 58
+      },
+      {
+        "word": "refund",
+        "total_count": 183,
+        "positive_count": 40,
+        "negative_count": 143,
+        "positive_share_in_mentions": 0.2186,
+        "lift_vs_overall_positive_rate": -0.6659,
+        "positive_doc_frequency": 36,
+        "negative_doc_frequency": 129,
+        "doc_frequency_total": 165
+      },
+      {
+        "word": "uninstalled",
+        "total_count": 48,
+        "positive_count": 11,
+        "negative_count": 37,
+        "positive_share_in_mentions": 0.2292,
+        "lift_vs_overall_positive_rate": -0.6553,
+        "positive_doc_frequency": 11,
+        "negative_doc_frequency": 37,
+        "doc_frequency_total": 48
+      },
+      {
+        "word": "garbage",
+        "total_count": 96,
+        "positive_count": 25,
+        "negative_count": 71,
+        "positive_share_in_mentions": 0.2604,
+        "lift_vs_overall_positive_rate": -0.6241,
+        "positive_doc_frequency": 23,
+        "negative_doc_frequency": 63,
+        "doc_frequency_total": 86
+      },
+      {
+        "word": "unplayable",
+        "total_count": 147,
+        "positive_count": 40,
+        "negative_count": 107,
+        "positive_share_in_mentions": 0.2721,
+        "lift_vs_overall_positive_rate": -0.6124,
+        "positive_doc_frequency": 35,
+        "negative_doc_frequency": 100,
+        "doc_frequency_total": 135
+      },
+      {
+        "word": "lixo",
+        "total_count": 35,
+        "positive_count": 11,
+        "negative_count": 24,
+        "positive_share_in_mentions": 0.3143,
+        "lift_vs_overall_positive_rate": -0.5702,
+        "positive_doc_frequency": 11,
+        "negative_doc_frequency": 18,
+        "doc_frequency_total": 29
+      },
+      {
+        "word": "pathetic",
+        "total_count": 35,
+        "positive_count": 11,
+        "negative_count": 24,
+        "positive_share_in_mentions": 0.3143,
+        "lift_vs_overall_positive_rate": -0.5702,
+        "positive_doc_frequency": 11,
+        "negative_doc_frequency": 22,
+        "doc_frequency_total": 33
+      },
+      {
+        "word": "bosta",
+        "total_count": 41,
+        "positive_count": 13,
+        "negative_count": 28,
+        "positive_share_in_mentions": 0.3171,
+        "lift_vs_overall_positive_rate": -0.5674,
+        "positive_doc_frequency": 12,
+        "negative_doc_frequency": 27,
+        "doc_frequency_total": 39
+      },
+      {
+        "word": "horrible",
+        "total_count": 292,
+        "positive_count": 95,
+        "negative_count": 197,
+        "positive_share_in_mentions": 0.3253,
+        "lift_vs_overall_positive_rate": -0.5592,
+        "positive_doc_frequency": 89,
+        "negative_doc_frequency": 176,
+        "doc_frequency_total": 265
+      },
+      {
+        "word": "overkill",
+        "total_count": 190,
+        "positive_count": 63,
+        "negative_count": 127,
+        "positive_share_in_mentions": 0.3316,
+        "lift_vs_overall_positive_rate": -0.5529,
+        "positive_doc_frequency": 50,
+        "negative_doc_frequency": 84,
+        "doc_frequency_total": 134
+      },
+      {
+        "word": "awful",
+        "total_count": 111,
+        "positive_count": 37,
+        "negative_count": 74,
+        "positive_share_in_mentions": 0.3333,
+        "lift_vs_overall_positive_rate": -0.5512,
+        "positive_doc_frequency": 34,
+        "negative_doc_frequency": 62,
+        "doc_frequency_total": 96
+      },
+      {
+        "word": "worst",
+        "total_count": 414,
+        "positive_count": 140,
+        "negative_count": 274,
+        "positive_share_in_mentions": 0.3382,
+        "lift_vs_overall_positive_rate": -0.5463,
+        "positive_doc_frequency": 136,
+        "negative_doc_frequency": 241,
+        "doc_frequency_total": 377
+      },
+      {
+        "word": "dissapointing",
+        "total_count": 31,
+        "positive_count": 11,
+        "negative_count": 20,
+        "positive_share_in_mentions": 0.3548,
+        "lift_vs_overall_positive_rate": -0.5297,
+        "positive_doc_frequency": 11,
+        "negative_doc_frequency": 19,
+        "doc_frequency_total": 30
+      },
+      {
+        "word": "poorly",
+        "total_count": 109,
+        "positive_count": 39,
+        "negative_count": 70,
+        "positive_share_in_mentions": 0.3578,
+        "lift_vs_overall_positive_rate": -0.5267,
+        "positive_doc_frequency": 38,
+        "negative_doc_frequency": 66,
+        "doc_frequency_total": 104
+      },
+      {
+        "word": "rubbish",
+        "total_count": 50,
+        "positive_count": 18,
+        "negative_count": 32,
+        "positive_share_in_mentions": 0.36,
+        "lift_vs_overall_positive_rate": -0.5245,
+        "positive_doc_frequency": 18,
+        "negative_doc_frequency": 30,
+        "doc_frequency_total": 48
+      },
+      {
+        "word": "terribly",
+        "total_count": 37,
+        "positive_count": 14,
+        "negative_count": 23,
+        "positive_share_in_mentions": 0.3784,
+        "lift_vs_overall_positive_rate": -0.5061,
+        "positive_doc_frequency": 13,
+        "negative_doc_frequency": 23,
+        "doc_frequency_total": 36
+      },
+      {
+        "word": "pile",
+        "total_count": 68,
+        "positive_count": 26,
+        "negative_count": 42,
+        "positive_share_in_mentions": 0.3824,
+        "lift_vs_overall_positive_rate": -0.5021,
+        "positive_doc_frequency": 25,
+        "negative_doc_frequency": 42,
+        "doc_frequency_total": 67
+      },
+      {
+        "word": "microtransactions",
+        "total_count": 200,
+        "positive_count": 77,
+        "negative_count": 123,
+        "positive_share_in_mentions": 0.385,
+        "lift_vs_overall_positive_rate": -0.4995,
+        "positive_doc_frequency": 62,
+        "negative_doc_frequency": 86,
+        "doc_frequency_total": 148
+      },
+      {
+        "word": "disappointment",
+        "total_count": 42,
+        "positive_count": 17,
+        "negative_count": 25,
+        "positive_share_in_mentions": 0.4048,
+        "lift_vs_overall_positive_rate": -0.4797,
+        "positive_doc_frequency": 16,
+        "negative_doc_frequency": 25,
+        "doc_frequency_total": 41
+      },
+      {
+        "word": "trash",
+        "total_count": 121,
+        "positive_count": 49,
+        "negative_count": 72,
+        "positive_share_in_mentions": 0.405,
+        "lift_vs_overall_positive_rate": -0.4795,
+        "positive_doc_frequency": 45,
+        "negative_doc_frequency": 64,
+        "doc_frequency_total": 109
+      },
+      {
+        "word": "promised",
+        "total_count": 61,
+        "positive_count": 25,
+        "negative_count": 36,
+        "positive_share_in_mentions": 0.4098,
+        "lift_vs_overall_positive_rate": -0.4747,
+        "positive_doc_frequency": 23,
+        "negative_doc_frequency": 35,
+        "doc_frequency_total": 58
+      },
+      {
+        "word": "unbalanced",
+        "total_count": 61,
+        "positive_count": 25,
+        "negative_count": 36,
+        "positive_share_in_mentions": 0.4098,
+        "lift_vs_overall_positive_rate": -0.4747,
+        "positive_doc_frequency": 25,
+        "negative_doc_frequency": 34,
+        "doc_frequency_total": 59
+      },
+      {
+        "word": "peice",
+        "total_count": 41,
+        "positive_count": 17,
+        "negative_count": 24,
+        "positive_share_in_mentions": 0.4146,
+        "lift_vs_overall_positive_rate": -0.4699,
+        "positive_doc_frequency": 17,
+        "negative_doc_frequency": 21,
+        "doc_frequency_total": 38
+      },
+      {
+        "word": "shame",
+        "total_count": 207,
+        "positive_count": 86,
+        "negative_count": 121,
+        "positive_share_in_mentions": 0.4155,
+        "lift_vs_overall_positive_rate": -0.469,
+        "positive_doc_frequency": 85,
+        "negative_doc_frequency": 60,
+        "doc_frequency_total": 145
+      },
+      {
+        "word": "terrible",
+        "total_count": 461,
+        "positive_count": 192,
+        "negative_count": 269,
+        "positive_share_in_mentions": 0.4165,
+        "lift_vs_overall_positive_rate": -0.468,
+        "positive_doc_frequency": 173,
+        "negative_doc_frequency": 225,
+        "doc_frequency_total": 398
+      },
+      {
+        "word": "bother",
+        "total_count": 158,
+        "positive_count": 66,
+        "negative_count": 92,
+        "positive_share_in_mentions": 0.4177,
+        "lift_vs_overall_positive_rate": -0.4668,
+        "positive_doc_frequency": 66,
+        "negative_doc_frequency": 87,
+        "doc_frequency_total": 153
+      },
+      {
+        "word": "unfinished",
+        "total_count": 64,
+        "positive_count": 27,
+        "negative_count": 37,
+        "positive_share_in_mentions": 0.4219,
+        "lift_vs_overall_positive_rate": -0.4626,
+        "positive_doc_frequency": 24,
+        "negative_doc_frequency": 33,
+        "doc_frequency_total": 57
+      },
+      {
+        "word": "waste",
+        "total_count": 480,
+        "positive_count": 204,
+        "negative_count": 276,
+        "positive_share_in_mentions": 0.425,
+        "lift_vs_overall_positive_rate": -0.4595,
+        "positive_doc_frequency": 189,
+        "negative_doc_frequency": 263,
+        "doc_frequency_total": 452
+      },
+      {
+        "word": "worse",
+        "total_count": 236,
+        "positive_count": 101,
+        "negative_count": 135,
+        "positive_share_in_mentions": 0.428,
+        "lift_vs_overall_positive_rate": -0.4565,
+        "positive_doc_frequency": 93,
+        "negative_doc_frequency": 119,
+        "doc_frequency_total": 212
+      },
+      {
+        "word": "uninstall",
+        "total_count": 111,
+        "positive_count": 48,
+        "negative_count": 63,
+        "positive_share_in_mentions": 0.4324,
+        "lift_vs_overall_positive_rate": -0.4521,
+        "positive_doc_frequency": 47,
+        "negative_doc_frequency": 54,
+        "doc_frequency_total": 101
+      },
+      {
+        "word": "greedy",
+        "total_count": 41,
+        "positive_count": 18,
+        "negative_count": 23,
+        "positive_share_in_mentions": 0.439,
+        "lift_vs_overall_positive_rate": -0.4455,
+        "positive_doc_frequency": 17,
+        "negative_doc_frequency": 20,
+        "doc_frequency_total": 37
+      },
+      {
+        "word": "ubisoft",
+        "total_count": 121,
+        "positive_count": 54,
+        "negative_count": 67,
+        "positive_share_in_mentions": 0.4463,
+        "lift_vs_overall_positive_rate": -0.4382,
+        "positive_doc_frequency": 46,
+        "negative_doc_frequency": 44,
+        "doc_frequency_total": 90
+      },
+      {
+        "word": "lame",
+        "total_count": 52,
+        "positive_count": 24,
+        "negative_count": 28,
+        "positive_share_in_mentions": 0.4615,
+        "lift_vs_overall_positive_rate": -0.423,
+        "positive_doc_frequency": 22,
+        "negative_doc_frequency": 21,
+        "doc_frequency_total": 43
+      },
+      {
+        "word": "broken",
+        "total_count": 359,
+        "positive_count": 166,
+        "negative_count": 193,
+        "positive_share_in_mentions": 0.4624,
+        "lift_vs_overall_positive_rate": -0.4221,
+        "positive_doc_frequency": 146,
+        "negative_doc_frequency": 161,
+        "doc_frequency_total": 307
+      },
+      {
+        "word": "poor",
+        "total_count": 249,
+        "positive_count": 117,
+        "negative_count": 132,
+        "positive_share_in_mentions": 0.4699,
+        "lift_vs_overall_positive_rate": -0.4146,
+        "positive_doc_frequency": 110,
+        "negative_doc_frequency": 110,
+        "doc_frequency_total": 220
+      },
+      {
+        "word": "disappointing",
+        "total_count": 65,
+        "positive_count": 31,
+        "negative_count": 34,
+        "positive_share_in_mentions": 0.4769,
+        "lift_vs_overall_positive_rate": -0.4076,
+        "positive_doc_frequency": 29,
+        "negative_doc_frequency": 33,
+        "doc_frequency_total": 62
+      },
+      {
+        "word": "painful",
+        "total_count": 52,
+        "positive_count": 25,
+        "negative_count": 27,
+        "positive_share_in_mentions": 0.4808,
+        "lift_vs_overall_positive_rate": -0.4037,
+        "positive_doc_frequency": 23,
+        "negative_doc_frequency": 25,
+        "doc_frequency_total": 48
+      },
+      {
+        "word": "transactions",
+        "total_count": 81,
+        "positive_count": 39,
+        "negative_count": 42,
+        "positive_share_in_mentions": 0.4815,
+        "lift_vs_overall_positive_rate": -0.403,
+        "positive_doc_frequency": 35,
+        "negative_doc_frequency": 34,
+        "doc_frequency_total": 69
+      },
+      {
+        "word": "sucks",
+        "total_count": 305,
+        "positive_count": 148,
+        "negative_count": 157,
+        "positive_share_in_mentions": 0.4852,
+        "lift_vs_overall_positive_rate": -0.3993,
+        "positive_doc_frequency": 144,
+        "negative_doc_frequency": 148,
+        "doc_frequency_total": 292
+      },
+      {
+        "word": "ugly",
+        "total_count": 39,
+        "positive_count": 19,
+        "negative_count": 20,
+        "positive_share_in_mentions": 0.4872,
+        "lift_vs_overall_positive_rate": -0.3973,
+        "positive_doc_frequency": 18,
+        "negative_doc_frequency": 18,
+        "doc_frequency_total": 36
+      }
+    ]
+  }
+}

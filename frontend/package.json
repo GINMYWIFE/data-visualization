@@ -1,0 +1,24 @@
+{
+  "name": "steam-analytics-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Steam 游戏评论与玩家行为多维可视化分析平台（Vue 3 + ECharts）",
+  "type": "module",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "predev": "node scripts/sync-data.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/sync-data.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "echarts": "^5.6.0",
+    "echarts-wordcloud": "^2.1.0",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.6"
+  }
+}

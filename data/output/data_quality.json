@@ -1,0 +1,788 @@
+{
+  "meta": {
+    "dataset": "UCSD Steam Video Game and Bundle Dataset - Version 1 (Australian subset)",
+    "source_url": "https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data",
+    "generated_at": "2026-12-24 19:27:09",
+    "environment": {
+      "python": "3.13.14",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5"
+    },
+    "raw_files": [
+      {
+        "name": "australian_user_reviews.json",
+        "bytes": 26318774
+      },
+      {
+        "name": "australian_users_items.json",
+        "bytes": 553094816
+      },
+      {
+        "name": "bundle_data.json",
+        "bytes": 834266
+      }
+    ]
+  },
+  "raw_profile": {
+    "reviews": {
+      "lines": 25799,
+      "total_reviews": 59305,
+      "unique_users": 25485,
+      "unique_items": 3682,
+      "duplicate_user_lines": 314,
+      "duplicate_reviews_by_signature": 874,
+      "empty_review_texts": 38,
+      "posted_status": {
+        "ok": 49186,
+        "missing_year": 10119
+      }
+    },
+    "user_items": {
+      "lines": 88310,
+      "total_records": 5153209,
+      "unique_users": 87626,
+      "unique_items": 10978,
+      "empty_library_records": 16806,
+      "users_with_items": 70912,
+      "duplicate_user_lines": 684,
+      "duplicate_pairs": 59127,
+      "zero_playtime_records": 1867963,
+      "negative_playtime_forever": 0,
+      "negative_playtime_2weeks": 0,
+      "over_2weeks_limit": 0
+    },
+    "bundles": {
+      "lines": 615,
+      "bundle_items": 3525,
+      "unique_bundles": 615,
+      "unique_items": 2819,
+      "item_id_status": {
+        "ok": 3501,
+        "empty": 10,
+        "multi": 14
+      },
+      "multi_item_pack_rows": 14,
+      "duplicate_bundle_item_pairs": 1
+    },
+    "key_overlap": {
+      "users_reviews": 25485,
+      "users_items": 87626,
+      "users_overlap": 25481,
+      "users_items_with_library": 70912,
+      "users_overlap_with_library": 22636,
+      "items_review_users_with_library": 22636,
+      "items_reviews": 3682,
+      "items_items": 10978,
+      "items_bundles": 2819,
+      "items_reviews_items_overlap": 3321,
+      "items_reviews_bundles_overlap": 576
+    }
+  },
+  "cleaning": {
+    "reviews": {
+      "raw_records": 59305,
+      "invalid_user_id": 0,
+      "invalid_item_id": 0,
+      "dropped_invalid_key": 0,
+      "invalid_recommend": 0,
+      "empty_text_after_clean": 687,
+      "dropped_duplicates": 874,
+      "final_records": 58431,
+      "positive_records": 51692,
+      "negative_records": 6739,
+      "posted_status": {
+        "ok": 48498,
+        "missing_year": 9933
+      },
+      "has_text_records": 57550,
+      "extreme_length_records": 0,
+      "unique_users": 25458,
+      "unique_items": 3682,
+      "median_length": 75.0,
+      "mean_length": 210.72
+    },
+    "user_items": {
+      "raw_records": 5153209,
+      "invalid_user_id_rows": 0,
+      "invalid_item_id_rows": 0,
+      "dropped_invalid_key": 0,
+      "duplicate_user_records": 418,
+      "duplicate_rows_absorbed": 59127,
+      "final_records": 5094082,
+      "anomaly_dist": {
+        "ok": 5094082
+      },
+      "rows_with_any_anomaly": 0,
+      "rows_extreme_playtime": 0,
+      "rows_zero_playtime": 1847730,
+      "negative_or_invalid_rows": 0
+    },
+    "bundles": {
+      "raw_records": 615,
+      "invalid_bundle_id": 0,
+      "dropped_duplicates": 0,
+      "final_records": 615,
+      "price_missing": 0,
+      "discount_missing": 0
+    },
+    "bundle_items": {
+      "raw_records": 3525,
+      "item_id_status": {
+        "ok": 3501,
+        "empty": 10,
+        "multi": 14
+      },
+      "multi_item_pack_rows": 14,
+      "expanded_rows": 3542,
+      "dropped_duplicates": 1,
+      "final_records": 3541,
+      "unique_items": 2819,
+      "unique_bundles": 613,
+      "missing_genre_rows": 336,
+      "missing_price_rows": 0
+    },
+    "rules": [
+      "json.loads 失败时回退 ast.literal_eval（原始文件为 Python 字面量风格 JSON Lines）",
+      "user_id 允许 Steam 数字 ID 或自定义昵称字符串；item_id 必须为正整数；无效键记录被剔除并计数",
+      "评论去重键：(user_id, item_id, posted_raw, 小写正文)，保留首条",
+      "评论正文清洗：HTML 实体解码，去除 HTML 标签/URL/控制字符/Steam 表情代码（如 :steambored:）/非保留符号，保留 ♥ 等符号与正常标点",
+      "评论发布日期：只解析 'Posted <Month> <Day>, <Year>.'；缺年份记录保留但不填年份，时间统计时排除",
+      "交互重复用户记录合并：按 (user_id, item_id) 取最大有效 playtime_forever / playtime_2weeks",
+      "负值或非法游玩时长置空并标记异常；playtime_2weeks 超过 20160 分钟置空；playtime_forever 超过 20000 小时保留但标记",
+      "捆绑包内多 ID 组合条目按逗号拆分为多条 (bundle_id, item_id) 关联；空 item_id 条目无法关联并统计",
+      "名称缺失治理：官方名称仅取 Version 1 的 item_name；仍缺名时对评论语料做 1~4 元词组共识推断，单独存为 inferred_name 并附证据，不覆盖 game_name、不引外部数据"
+    ]
+  },
+  "joining": {
+    "reviews_total": 58431,
+    "unique_review_users": 25458,
+    "unique_review_items": 3682,
+    "unique_users_in_items": 70912,
+    "review_users_in_items_file": 22613,
+    "review_users_in_items_rate": 0.8882,
+    "review_user_item_matched": 44186,
+    "review_user_item_match_rate": 0.7562,
+    "review_user_item_unmatched": 14245,
+    "reviews_with_played_game": 44099,
+    "reviews_with_zero_playtime": 87,
+    "reviews_name_known": 52074,
+    "reviews_name_coverage": 0.8912,
+    "reviews_genre_known": 14122,
+    "reviews_genre_coverage": 0.2417,
+    "reviews_in_bundle": 14134,
+    "reviews_in_bundle_rate": 0.2419,
+    "game_master_total": 12716,
+    "game_master_with_name": 12385,
+    "game_master_name_rate": 0.974,
+    "game_master_with_genre": 2508,
+    "game_master_in_bundle": 2819,
+    "game_master_with_user_items": 10978,
+    "games_review_only": 361,
+    "bundle_links_total": 3541,
+    "bundle_unique_items": 2819,
+    "bundle_items_matching_user_items": 1412,
+    "bundle_items_matching_reviews": 576,
+    "scan_stats": {
+      "user_items_rows": 5094082,
+      "unique_items": 10978,
+      "items_with_name": 10978,
+      "anomaly_dist": {
+        "ok": 5094082
+      }
+    },
+    "playtime_semantics_note": "playtime_forever 为抓取时累计游玩时长快照（分钟），不代表评论发布时的游玩时长"
+  },
+  "name_inference": {
+    "method": "review_corpus_consensus_ngram",
+    "description": "仅从 Version 1 评论语料中挖掘 1~4 元词组，按目标游戏内文档频次 × 全语料专属性排序，恢复大小写；不引入外部名称表，不修改官方 game_name",
+    "thresholds": {
+      "min_item_df": 5,
+      "min_review_share": 0.015,
+      "min_purity": 0.35,
+      "max_ngram": 4
+    },
+    "reviews_scanned": 57755,
+    "distinct_ngrams_scanned": 1061133,
+    "total_ngram_occurrences": 1676366,
+    "unnamed_games": 328,
+    "inferred_games": 5,
+    "inferred_coverage_of_unnamed": 0.0152,
+    "unnamed_review_rows": 6262,
+    "inferred_review_rows": 5422,
+    "store_url_pattern": "https://store.steampowered.com/app/<item_id>/（依据数据集 item_url 规则按 App ID 构造，仅作跳转，不作名称来源）",
+    "limitations": "语料推断名称是评论中共识出现的高频专名，不是 Version 1 官方字段；前端以“语料推断”徽标与证据提示明确区分。低频游戏证据不足时保留 App ID 显示。",
+    "top_examples": [
+      {
+        "item_id": "440",
+        "inferred_name": "Team Fortress 2",
+        "inferred_name_phrase": "team fortress 2",
+        "inferred_name_mentions": 168,
+        "inferred_name_corpus_mentions": 247,
+        "inferred_name_purity": 0.6802,
+        "inferred_name_review_share": 0.0463,
+        "inferred_name_review_count": 3629,
+        "name_status": "inferred"
+      },
+      {
+        "item_id": "570",
+        "inferred_name": "Dota 2",
+        "inferred_name_phrase": "dota 2",
+        "inferred_name_mentions": 139,
+        "inferred_name_corpus_mentions": 188,
+        "inferred_name_purity": 0.7394,
+        "inferred_name_review_share": 0.0911,
+        "inferred_name_review_count": 1526,
+        "name_status": "inferred"
+      },
+      {
+        "item_id": "24200",
+        "inferred_name": "DC Universe",
+        "inferred_name_phrase": "dc universe",
+        "inferred_name_mentions": 7,
+        "inferred_name_corpus_mentions": 10,
+        "inferred_name_purity": 0.7,
+        "inferred_name_review_share": 0.1029,
+        "inferred_name_review_count": 68,
+        "name_status": "inferred"
+      },
+      {
+        "item_id": "630",
+        "inferred_name": "Alien Swarm",
+        "inferred_name_phrase": "alien swarm",
+        "inferred_name_mentions": 6,
+        "inferred_name_corpus_mentions": 7,
+        "inferred_name_purity": 0.8571,
+        "inferred_name_review_share": 0.0674,
+        "inferred_name_review_count": 89,
+        "name_status": "inferred"
+      },
+      {
+        "item_id": "1840",
+        "inferred_name": "Source Filmmaker",
+        "inferred_name_phrase": "source filmmaker",
+        "inferred_name_mentions": 5,
+        "inferred_name_corpus_mentions": 5,
+        "inferred_name_purity": 1.0,
+        "inferred_name_review_share": 0.0455,
+        "inferred_name_review_count": 110,
+        "name_status": "inferred"
+      }
+    ]
+  },
+  "field_coverage_and_limitations": {
+    "game_name": {
+      "available": true,
+      "coverage": 0.8912,
+      "note": "官方名称来自用户游戏库 items[].item_name 与捆绑包 items[].item_name；仍缺名时可按评论语料共识推断显示（标注“语料推断”），证据不足则显示 App ID 并提供 Steam 商店跳转"
+    },
+    "genre": {
+      "available": "partial",
+      "coverage_of_reviews": 0.2417,
+      "coverage_of_games": 0.1972,
+      "note": "仅捆绑包数据内的游戏有 genre，不能代表全体游戏"
+    },
+    "game_standalone_price": {
+      "available": false,
+      "note": "Version 1 无游戏独立售价；price_stats 仅含包内折扣价与捆绑包售价"
+    },
+    "release_date": {
+      "available": false,
+      "note": "Version 1 无发行日期；不做发行时间分布"
+    },
+    "playtime_at_review_time": {
+      "available": false,
+      "note": "仅有抓取时累计游玩时长快照，无法还原评论发布时的游玩时长"
+    },
+    "nlp_sentiment_model": {
+      "available": false,
+      "note": "未使用外部情感模型；全部正/负面基于 Steam recommend 标签"
+    }
+  },
+  "advanced_models": {
+    "trust_scores": {
+      "meta": {
+        "scope": "全部有评论的 3,682 款游戏（评论数 > 0；无评论游戏不参与评价可信度评分）",
+        "reviewed_games": 3682,
+        "prior_type": "经验贝叶斯：先验均值 = 全量清洗评论好评率，先验等效样本量 m = alpha + beta",
+        "prior_mean": 0.8847,
+        "prior_strength": 50.0,
+        "alpha": 44.2334,
+        "beta": 5.7666,
+        "wilson_z": 1.96,
+        "sample_ref_reviews": 500.0,
+        "trust_weights": {
+          "bayesian_positive_rate": 0.5,
+          "sample_sufficiency": 0.3,
+          "stability": 0.2
+        },
+        "reliability_weights": {
+          "sample_sufficiency": 0.6,
+          "stability": 0.4
+        },
+        "tier_thresholds": {
+          "high": 85.0,
+          "medium": 70.0,
+          "low": 0.0
+        },
+        "notable_shift_min_reviews": 20,
+        "formula_bayesian": "P_i = (Positive_i + alpha) / (N_i + alpha + beta)",
+        "formula_ci": "Wilson 95% CI: (p_hat + z^2/(2N) +/- z*sqrt(p_hat(1-p_hat)/N + z^2/(4N^2))) / (1 + z^2/N)",
+        "formula_trust": "Trust_i = 100 * (0.50 * P_i + 0.30 * S_N + 0.20 * S_CI); S_N = min(1, ln(1+N)/ln(1+500)), S_CI = 1 - CI_width",
+        "formula_reliability": "Reliability_i = 100 * (0.60 * S_N + 0.40 * S_CI)",
+        "interpretation": "P_i 为贝叶斯平滑后的好评率（校正小样本虚高）；S_N 衡量评论数量是否充分；S_CI 由 95% 置信区间宽度衡量估计稳定性。Trust_i 综合口碑与统计可靠性，分数越高表示“该游戏的正面评价结论越可靠”，并非单纯等同于游戏质量；Reliability_i 与正负面倾向无关，仅刻画统计可靠性。",
+        "sentiment_basis": "Steam 原始 recommend 标签（True=推荐/正面，False=不推荐/负面）"
+      },
+      "summary": {
+        "mean_bayesian_positive_rate": 0.8808,
+        "mean_ci_width": 0.6094,
+        "median_ci_width": 0.6576,
+        "mean_trust_score": 59.36,
+        "median_trust_score": 56.58,
+        "mean_reliability_score": 30.63,
+        "tier_counts": {
+          "high": 59,
+          "medium": 168,
+          "low": 3455
+        },
+        "score_distribution": [
+          {
+            "label": "0-59",
+            "game_count": 2311,
+            "share": 0.6276
+          },
+          {
+            "label": "60-69",
+            "game_count": 807,
+            "share": 0.2192
+          },
+          {
+            "label": "70-79",
+            "game_count": 358,
+            "share": 0.0972
+          },
+          {
+            "label": "80-89",
+            "game_count": 161,
+            "share": 0.0437
+          },
+          {
+            "label": "90-100",
+            "game_count": 45,
+            "share": 0.0122
+          }
+        ]
+      },
+      "prior_demo": {
+        "note": "按任务给出的 A/B/C 假设复算（教学示例，非真实游戏）",
+        "cases": [
+          {
+            "name": "A",
+            "review_count": 10,
+            "positive_rate": 1.0,
+            "bayesian_positive_rate": 0.9039,
+            "ci_low": 0.7225,
+            "ci_high": 1.0,
+            "ci_width": 0.2775,
+            "trust_score": 71.22
+          },
+          {
+            "name": "B",
+            "review_count": 10000,
+            "positive_rate": 0.92,
+            "bayesian_positive_rate": 0.9198,
+            "ci_low": 0.9145,
+            "ci_high": 0.9252,
+            "ci_width": 0.0106,
+            "trust_score": 95.78
+          },
+          {
+            "name": "C",
+            "review_count": 500,
+            "positive_rate": 0.97,
+            "bayesian_positive_rate": 0.9622,
+            "ci_low": 0.9511,
+            "ci_high": 0.9817,
+            "ci_width": 0.0306,
+            "trust_score": 97.5
+          }
+        ],
+        "real_examples": [
+          {
+            "scenario": "小样本（约 10 条，100% 好评）",
+            "item_id": "10150",
+            "game_name": "Prototype",
+            "review_count": 9,
+            "positive_count": 9,
+            "negative_count": 0,
+            "positive_rate": 1.0,
+            "bayesian_positive_rate": 0.9023,
+            "ci_low": 0.7008,
+            "ci_high": 1.0,
+            "ci_width": 0.2992,
+            "sample_sufficiency": 0.3704,
+            "stability": 0.7008,
+            "reliability_score": 50.26,
+            "trust_score": 70.24,
+            "trust_tier": "low",
+            "rank_raw": 130,
+            "rank_bayesian": 306,
+            "rank_trust": 533,
+            "rank_shift_bayesian": -176
+          },
+          {
+            "scenario": "大样本（3000 条以上，高好评）",
+            "item_id": "440",
+            "game_name": null,
+            "review_count": 3694,
+            "positive_count": 3571,
+            "negative_count": 123,
+            "positive_rate": 0.9667,
+            "bayesian_positive_rate": 0.9656,
+            "ci_low": 0.9604,
+            "ci_high": 0.972,
+            "ci_width": 0.0116,
+            "sample_sufficiency": 1.0,
+            "stability": 0.9884,
+            "reliability_score": 99.54,
+            "trust_score": 98.05,
+            "trust_tier": "high",
+            "rank_raw": 2159,
+            "rank_bayesian": 11,
+            "rank_trust": 2,
+            "rank_shift_bayesian": 2148
+          }
+        ]
+      }
+    },
+    "divergence": {
+      "meta": {
+        "scope": "评论匹配到同 (user_id, item_id) 累计游玩时长记录的游戏",
+        "matched_reviews": 44186,
+        "total_reviews": 58431,
+        "matched_review_rate": 0.7562,
+        "groups": [
+          {
+            "label": "0-1h",
+            "min_hours": 0.0,
+            "max_hours": 1.0
+          },
+          {
+            "label": "1-10h",
+            "min_hours": 1.0,
+            "max_hours": 10.0
+          },
+          {
+            "label": "10-100h",
+            "min_hours": 10.0,
+            "max_hours": 100.0
+          },
+          {
+            "label": "100h+",
+            "min_hours": 100.0,
+            "max_hours": null
+          }
+        ],
+        "formula": "D_i = sqrt( (1/k) * sum_{j=1..k} (p_j - p_bar)^2 )；p_j 为第 j 个有效群体的好评率，p_bar 为其算术平均",
+        "min_matched_reviews_per_game": 20,
+        "min_reviews_per_group": 3,
+        "min_reviews_extreme_compare": 5,
+        "notable_threshold": 0.15,
+        "playtime_semantics": "playtime_forever 为数据抓取时刻的累计游玩时长快照（小时），不是评论发布时的游玩时长；本指数仅描述当前数据快照中不同累计时长群体的评价差异，不能证明玩家玩得越久就越喜欢游戏，也不代表因果关系。",
+        "sentiment_basis": "Steam 原始 recommend 标签",
+        "group_note": "0-1h 群体包含 0 小时（已拥有但未游玩）与 0<h<=1h 用户；全体 0h 评论仅 87 条且好评率 94.25%，低好评主要来自 0<h<=1h 的短时游玩差评。"
+      },
+      "summary": {
+        "eligible_games": 358,
+        "games_with_all_four_groups": 178,
+        "mean_divergence": 0.0887,
+        "median_divergence": 0.0631,
+        "notably_divergent_games": 71,
+        "strongly_divergent_games": 26,
+        "heavy_light_comparable_games": 23,
+        "novice_lower_veteran_higher": 16,
+        "veteran_lower_than_novice": 1,
+        "divergence_distribution": [
+          {
+            "label": "0-0.05",
+            "game_count": 148,
+            "share": 0.4134
+          },
+          {
+            "label": "0.05-0.10",
+            "game_count": 87,
+            "share": 0.243
+          },
+          {
+            "label": "0.10-0.15",
+            "game_count": 52,
+            "share": 0.1453
+          },
+          {
+            "label": "0.15-0.25",
+            "game_count": 45,
+            "share": 0.1257
+          },
+          {
+            "label": "0.25-0.40",
+            "game_count": 25,
+            "share": 0.0698
+          },
+          {
+            "label": "0.40+",
+            "game_count": 1,
+            "share": 0.0028
+          }
+        ]
+      },
+      "group_summary": [
+        {
+          "label": "0-1h",
+          "min_hours": 0.0,
+          "max_hours": 1.0,
+          "review_count": 3096,
+          "positive_count": 1999,
+          "negative_count": 1097,
+          "positive_rate": 0.6457,
+          "share_of_matched": 0.0701
+        },
+        {
+          "label": "1-10h",
+          "min_hours": 1.0,
+          "max_hours": 10.0,
+          "review_count": 10794,
+          "positive_count": 9224,
+          "negative_count": 1570,
+          "positive_rate": 0.8545,
+          "share_of_matched": 0.2443
+        },
+        {
+          "label": "10-100h",
+          "min_hours": 10.0,
+          "max_hours": 100.0,
+          "review_count": 18496,
+          "positive_count": 17049,
+          "negative_count": 1447,
+          "positive_rate": 0.9218,
+          "share_of_matched": 0.4186
+        },
+        {
+          "label": "100h+",
+          "min_hours": 100.0,
+          "max_hours": null,
+          "review_count": 11800,
+          "positive_count": 10997,
+          "negative_count": 803,
+          "positive_rate": 0.9319,
+          "share_of_matched": 0.2671
+        }
+      ]
+    }
+  },
+  "sampling": {
+    "method": "per-game base 3 + sqrt(residual) proportional allocation; within game stratified by Steam recommend label; fixed random seed",
+    "random_seed": 20261224,
+    "population_reviews": 58431,
+    "population_positive_rate": 0.8847,
+    "sample_reviews": 20000,
+    "sampled_unique_games": 3682,
+    "population_unique_games": 3682,
+    "sample_positive": 16935,
+    "sample_negative": 3065,
+    "sample_positive_rate": 0.8468,
+    "population_negative_rate": 0.1153,
+    "sample_negative_rate": 0.1532,
+    "max_reviews_per_game_in_sample": 144,
+    "top_sampled_game": {
+      "item_id": "440",
+      "game_name": null,
+      "display_name": "Team Fortress 2",
+      "name_status": "inferred",
+      "sample_count": 144
+    },
+    "top_game_share_of_sample": 0.0072,
+    "note": "抽样仅用于前端明细浏览与轻量可视化。每个游戏保底抽取正/负样本各 1 条（若存在），因此抽样差评占比略高于总体（见 sample_negative_rate 与 population_negative_rate），便于正负面关键词对比展示；总体统计、排行榜与趋势均基于全量清洗数据，不使用抽样结果。",
+    "page_size": 100,
+    "total_pages": 200,
+    "excerpt_chars": 500
+  },
+  "analysis_counts": {
+    "games_exported": 12716,
+    "reviews_sample_records": 20000,
+    "review_pages": 200,
+    "review_pages_total_bytes": 20464040,
+    "sample_pages_parsed_ok": true,
+    "keywords_top_overall": 100
+  },
+  "outputs": [
+    {
+      "file": "overview.json",
+      "bytes": 3623,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "totals",
+        "review_text",
+        "time",
+        "data_quality",
+        "source_files"
+      ]
+    },
+    {
+      "file": "games.json",
+      "bytes": 14204465,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "games"
+      ]
+    },
+    {
+      "file": "game_ranking.json",
+      "bytes": 173579,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "top_reviews",
+        "top_positive_rate",
+        "lowest_positive_rate",
+        "top_avg_playtime"
+      ]
+    },
+    {
+      "file": "genre_stats.json",
+      "bytes": 5964,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "available",
+        "field_source",
+        "coverage",
+        "distribution"
+      ]
+    },
+    {
+      "file": "price_stats.json",
+      "bytes": 1553,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "available",
+        "field_source",
+        "limitation",
+        "game_discounted_price",
+        "bundle_price"
+      ]
+    },
+    {
+      "file": "timeline.json",
+      "bytes": 11439,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "yearly",
+        "monthly"
+      ]
+    },
+    {
+      "file": "playtime_stats.json",
+      "bytes": 9865,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "overall",
+        "recommend_rate_by_playtime_bucket",
+        "user_behavior"
+      ]
+    },
+    {
+      "file": "sentiment.json",
+      "bytes": 39419,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "totals",
+        "top_positive",
+        "top_negative",
+        "comparison"
+      ]
+    },
+    {
+      "file": "wordcloud.json",
+      "bytes": 35855,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "words",
+        "positive_words",
+        "negative_words"
+      ]
+    },
+    {
+      "file": "trust_scores.json",
+      "bytes": 3308643,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "summary",
+        "leaderboards",
+        "prior_demo",
+        "notable_shifts",
+        "games"
+      ]
+    },
+    {
+      "file": "divergence.json",
+      "bytes": 440005,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "summary",
+        "group_summary",
+        "leaderboards",
+        "games"
+      ]
+    },
+    {
+      "file": "game_reviews.json",
+      "bytes": 126523,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "pages",
+        "reviews"
+      ]
+    },
+    {
+      "file": "sample_records.json",
+      "bytes": 12935,
+      "parse_ok": true,
+      "contains_nan_literal": false,
+      "top_level_keys": [
+        "meta",
+        "overview",
+        "games",
+        "reviews",
+        "keywords"
+      ]
+    }
+  ],
+  "self_audit": {
+    "file": "data_quality.json",
+    "note": "本审计文件自身不列入 outputs，由生成脚本直接以 UTF-8 写出并通过 json.load 校验"
+  },
+  "validation": {
+    "all_json_parse_ok": true,
+    "no_nan_literal": true,
+    "page_files_count": 200
+  }
+}

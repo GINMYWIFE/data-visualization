@@ -1,0 +1,39 @@
+{
+  "reviews_total": 58431,
+  "unique_review_users": 25458,
+  "unique_review_items": 3682,
+  "unique_users_in_items": 70912,
+  "review_users_in_items_file": 22613,
+  "review_users_in_items_rate": 0.8882,
+  "review_user_item_matched": 44186,
+  "review_user_item_match_rate": 0.7562,
+  "review_user_item_unmatched": 14245,
+  "reviews_with_played_game": 44099,
+  "reviews_with_zero_playtime": 87,
+  "reviews_name_known": 52074,
+  "reviews_name_coverage": 0.8912,
+  "reviews_genre_known": 14122,
+  "reviews_genre_coverage": 0.2417,
+  "reviews_in_bundle": 14134,
+  "reviews_in_bundle_rate": 0.2419,
+  "game_master_total": 12716,
+  "game_master_with_name": 12385,
+  "game_master_name_rate": 0.974,
+  "game_master_with_genre": 2508,
+  "game_master_in_bundle": 2819,
+  "game_master_with_user_items": 10978,
+  "games_review_only": 361,
+  "bundle_links_total": 3541,
+  "bundle_unique_items": 2819,
+  "bundle_items_matching_user_items": 1412,
+  "bundle_items_matching_reviews": 576,
+  "scan_stats": {
+    "user_items_rows": 5094082,
+    "unique_items": 10978,
+    "items_with_name": 10978,
+    "anomaly_dist": {
+      "ok": 5094082
+    }
+  },
+  "playtime_semantics_note": "playtime_forever 为抓取时累计游玩时长快照（分钟），不代表评论发布时的游玩时长"
+}

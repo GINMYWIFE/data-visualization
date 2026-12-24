@@ -1,0 +1,64 @@
+{
+  "reviews": {
+    "raw_records": 59305,
+    "invalid_user_id": 0,
+    "invalid_item_id": 0,
+    "dropped_invalid_key": 0,
+    "invalid_recommend": 0,
+    "empty_text_after_clean": 687,
+    "dropped_duplicates": 874,
+    "final_records": 58431,
+    "positive_records": 51692,
+    "negative_records": 6739,
+    "posted_status": {
+      "ok": 48498,
+      "missing_year": 9933
+    },
+    "has_text_records": 57550,
+    "extreme_length_records": 0,
+    "unique_users": 25458,
+    "unique_items": 3682,
+    "median_length": 75.0,
+    "mean_length": 210.72
+  },
+  "user_items": {
+    "raw_records": 5153209,
+    "invalid_user_id_rows": 0,
+    "invalid_item_id_rows": 0,
+    "dropped_invalid_key": 0,
+    "duplicate_user_records": 418,
+    "duplicate_rows_absorbed": 59127,
+    "final_records": 5094082,
+    "anomaly_dist": {
+      "ok": 5094082
+    },
+    "rows_with_any_anomaly": 0,
+    "rows_extreme_playtime": 0,
+    "rows_zero_playtime": 1847730,
+    "negative_or_invalid_rows": 0
+  },
+  "bundles": {
+    "raw_records": 615,
+    "invalid_bundle_id": 0,
+    "dropped_duplicates": 0,
+    "final_records": 615,
+    "price_missing": 0,
+    "discount_missing": 0
+  },
+  "bundle_items": {
+    "raw_records": 3525,
+    "item_id_status": {
+      "ok": 3501,
+      "empty": 10,
+      "multi": 14
+    },
+    "multi_item_pack_rows": 14,
+    "expanded_rows": 3542,
+    "dropped_duplicates": 1,
+    "final_records": 3541,
+    "unique_items": 2819,
+    "unique_bundles": 613,
+    "missing_genre_rows": 336,
+    "missing_price_rows": 0
+  }
+}

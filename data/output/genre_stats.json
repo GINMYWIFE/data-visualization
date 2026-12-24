@@ -1,0 +1,223 @@
+{
+  "available": true,
+  "field_source": "bundle_data.json items[].genre（逗号分隔多标签）",
+  "coverage": {
+    "games_in_bundle": 2819,
+    "games_in_bundle_with_genre": 2508,
+    "games_total": 12716,
+    "game_coverage_rate": 0.1972,
+    "note": "类型字段仅存在于 bundle_data.json 的包内游戏（且部分条目 genre 为空），覆盖范围有限，不代表全部游戏。"
+  },
+  "distribution": [
+    {
+      "genre": "Indie",
+      "game_count": 1371,
+      "bundle_item_links": 1794,
+      "bundle_count": 423,
+      "reviews_total": 2603,
+      "games_with_reviews": 306,
+      "avg_reviews_per_game": 1.9,
+      "avg_positive_rate": 0.7996
+    },
+    {
+      "genre": "Action",
+      "game_count": 1076,
+      "bundle_item_links": 1398,
+      "bundle_count": 307,
+      "reviews_total": 10599,
+      "games_with_reviews": 278,
+      "avg_reviews_per_game": 9.85,
+      "avg_positive_rate": 0.7653
+    },
+    {
+      "genre": "Adventure",
+      "game_count": 893,
+      "bundle_item_links": 1169,
+      "bundle_count": 318,
+      "reviews_total": 3040,
+      "games_with_reviews": 219,
+      "avg_reviews_per_game": 3.4,
+      "avg_positive_rate": 0.776
+    },
+    {
+      "genre": "Strategy",
+      "game_count": 687,
+      "bundle_item_links": 844,
+      "bundle_count": 197,
+      "reviews_total": 1439,
+      "games_with_reviews": 137,
+      "avg_reviews_per_game": 2.09,
+      "avg_positive_rate": 0.8117
+    },
+    {
+      "genre": "Casual",
+      "game_count": 663,
+      "bundle_item_links": 913,
+      "bundle_count": 239,
+      "reviews_total": 874,
+      "games_with_reviews": 132,
+      "avg_reviews_per_game": 1.32,
+      "avg_positive_rate": 0.7627
+    },
+    {
+      "genre": "RPG",
+      "game_count": 500,
+      "bundle_item_links": 662,
+      "bundle_count": 162,
+      "reviews_total": 2259,
+      "games_with_reviews": 118,
+      "avg_reviews_per_game": 4.52,
+      "avg_positive_rate": 0.8382
+    },
+    {
+      "genre": "Simulation",
+      "game_count": 395,
+      "bundle_item_links": 509,
+      "bundle_count": 133,
+      "reviews_total": 1127,
+      "games_with_reviews": 88,
+      "avg_reviews_per_game": 2.85,
+      "avg_positive_rate": 0.7606
+    },
+    {
+      "genre": "Sports",
+      "game_count": 174,
+      "bundle_item_links": 264,
+      "bundle_count": 42,
+      "reviews_total": 258,
+      "games_with_reviews": 27,
+      "avg_reviews_per_game": 1.48,
+      "avg_positive_rate": 0.7937
+    },
+    {
+      "genre": "Racing",
+      "game_count": 142,
+      "bundle_item_links": 195,
+      "bundle_count": 43,
+      "reviews_total": 250,
+      "games_with_reviews": 29,
+      "avg_reviews_per_game": 1.76,
+      "avg_positive_rate": 0.7771
+    },
+    {
+      "genre": "Free to Play",
+      "game_count": 68,
+      "bundle_item_links": 109,
+      "bundle_count": 8,
+      "reviews_total": 0,
+      "games_with_reviews": 0,
+      "avg_reviews_per_game": 0.0,
+      "avg_positive_rate": null
+    },
+    {
+      "genre": "Early Access",
+      "game_count": 46,
+      "bundle_item_links": 56,
+      "bundle_count": 45,
+      "reviews_total": 162,
+      "games_with_reviews": 15,
+      "avg_reviews_per_game": 3.52,
+      "avg_positive_rate": 0.6199
+    },
+    {
+      "genre": "Utilities",
+      "game_count": 43,
+      "bundle_item_links": 49,
+      "bundle_count": 8,
+      "reviews_total": 3,
+      "games_with_reviews": 2,
+      "avg_reviews_per_game": 0.07,
+      "avg_positive_rate": 1.0
+    },
+    {
+      "genre": "Design & Illustration",
+      "game_count": 41,
+      "bundle_item_links": 48,
+      "bundle_count": 9,
+      "reviews_total": 12,
+      "games_with_reviews": 3,
+      "avg_reviews_per_game": 0.29,
+      "avg_positive_rate": 0.963
+    },
+    {
+      "genre": "Massively Multiplayer",
+      "game_count": 34,
+      "bundle_item_links": 45,
+      "bundle_count": 12,
+      "reviews_total": 41,
+      "games_with_reviews": 5,
+      "avg_reviews_per_game": 1.21,
+      "avg_positive_rate": 0.6891
+    },
+    {
+      "genre": "Photo Editing",
+      "game_count": 28,
+      "bundle_item_links": 29,
+      "bundle_count": 3,
+      "reviews_total": 0,
+      "games_with_reviews": 0,
+      "avg_reviews_per_game": 0.0,
+      "avg_positive_rate": null
+    },
+    {
+      "genre": "Software Training",
+      "game_count": 26,
+      "bundle_item_links": 44,
+      "bundle_count": 9,
+      "reviews_total": 1,
+      "games_with_reviews": 1,
+      "avg_reviews_per_game": 0.04,
+      "avg_positive_rate": 1.0
+    },
+    {
+      "genre": "Education",
+      "game_count": 13,
+      "bundle_item_links": 18,
+      "bundle_count": 5,
+      "reviews_total": 1,
+      "games_with_reviews": 1,
+      "avg_reviews_per_game": 0.08,
+      "avg_positive_rate": 1.0
+    },
+    {
+      "genre": "Animation & Modeling",
+      "game_count": 10,
+      "bundle_item_links": 15,
+      "bundle_count": 4,
+      "reviews_total": 0,
+      "games_with_reviews": 0,
+      "avg_reviews_per_game": 0.0,
+      "avg_positive_rate": null
+    },
+    {
+      "genre": "Web Publishing",
+      "game_count": 6,
+      "bundle_item_links": 8,
+      "bundle_count": 4,
+      "reviews_total": 12,
+      "games_with_reviews": 3,
+      "avg_reviews_per_game": 2.0,
+      "avg_positive_rate": 0.963
+    },
+    {
+      "genre": "Audio Production",
+      "game_count": 4,
+      "bundle_item_links": 7,
+      "bundle_count": 4,
+      "reviews_total": 0,
+      "games_with_reviews": 0,
+      "avg_reviews_per_game": 0.0,
+      "avg_positive_rate": null
+    },
+    {
+      "genre": "Video Production",
+      "game_count": 1,
+      "bundle_item_links": 1,
+      "bundle_count": 1,
+      "reviews_total": 0,
+      "games_with_reviews": 0,
+      "avg_reviews_per_game": 0.0,
+      "avg_positive_rate": null
+    }
+  ]
+}

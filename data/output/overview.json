@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "dataset": "UCSD Steam Video Game and Bundle Dataset - Version 1 (Australian subset)",
+    "source_url": "https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data",
+    "generated_at": "2026-12-24 19:27:01",
+    "data_scope": "UCSD Steam Version 1 澳大利亚用户评论子集 + 澳大利亚用户游戏库 + 捆绑包数据",
+    "currency": "USD",
+    "playtime_semantics": "游玩时长为抓取时累计快照（小时），不是评论发布时的游玩时长",
+    "sentiment_basis": "Steam 原始 recommend 标签（True=推荐/正面，False=不推荐/负面）",
+    "nlp_sentiment_model": null,
+    "timezone_note": "评论日期为 Steam 页面显示的日期文本，按原样解析为 YYYY-MM-DD，未做时区换算",
+    "name_inference": {
+      "method": "review_corpus_consensus_ngram",
+      "description": "仅从 Version 1 评论语料中挖掘 1~4 元词组，按目标游戏内文档频次 × 全语料专属性排序，恢复大小写；不引入外部名称表，不修改官方 game_name",
+      "thresholds": {
+        "min_item_df": 5,
+        "min_review_share": 0.015,
+        "min_purity": 0.35,
+        "max_ngram": 4
+      },
+      "reviews_scanned": 57755,
+      "distinct_ngrams_scanned": 1061133,
+      "total_ngram_occurrences": 1676366,
+      "unnamed_games": 328,
+      "inferred_games": 5,
+      "inferred_coverage_of_unnamed": 0.0152,
+      "unnamed_review_rows": 6262,
+      "inferred_review_rows": 5422,
+      "store_url_pattern": "https://store.steampowered.com/app/<item_id>/（依据数据集 item_url 规则按 App ID 构造，仅作跳转，不作名称来源）",
+      "limitations": "语料推断名称是评论中共识出现的高频专名，不是 Version 1 官方字段；前端以“语料推断”徽标与证据提示明确区分。低频游戏证据不足时保留 App ID 显示。"
+    }
+  },
+  "totals": {
+    "users_with_library": 70912,
+    "review_users": 25458,
+    "reviews": 58431,
+    "positive_reviews": 51692,
+    "negative_reviews": 6739,
+    "positive_rate": 0.8847,
+    "negative_rate": 0.1153,
+    "games_reviewed": 3682,
+    "games_total": 12716,
+    "games_with_name": 12385,
+    "user_item_records": 5094082,
+    "user_playtime_total_hours": 84095402.91,
+    "avg_playtime_hours_per_record": 16.5085,
+    "bundles": 615,
+    "bundle_item_links": 3541,
+    "games_in_bundles": 2819
+  },
+  "review_text": {
+    "reviews_with_text": 57550,
+    "text_coverage_rate": 0.9849,
+    "avg_review_length_chars": 213.9381,
+    "median_review_length_chars": 78.0,
+    "avg_review_words": 39.0834,
+    "total_tokens_after_stopwords": 874415,
+    "unique_words": 67000,
+    "avg_tokens_per_review": 15.19
+  },
+  "time": {
+    "dated_reviews": 48498,
+    "date_min": "2010-10-16",
+    "date_max": "2015-12-31",
+    "missing_year_reviews": 9933,
+    "dated_coverage_rate": 0.83,
+    "note": "无年份评论（Steam 省略当年年份）不参与时间趋势统计，也未臆造年份"
+  },
+  "data_quality": {
+    "review_user_item_match_rate": 0.7562,
+    "review_name_coverage": 0.8912,
+    "review_genre_coverage": 0.2417,
+    "review_in_bundle_rate": 0.2419
+  },
+  "source_files": [
+    {
+      "name": "australian_user_reviews.json",
+      "role": "游戏评论（按用户嵌套）"
+    },
+    {
+      "name": "australian_users_items.json",
+      "role": "用户游戏库与游玩时长（按用户嵌套）"
+    },
+    {
+      "name": "bundle_data.json",
+      "role": "捆绑包与包内游戏（含 genre / discounted_price）"
+    }
+  ]
+}

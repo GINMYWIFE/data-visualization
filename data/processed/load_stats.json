@@ -1,0 +1,14 @@
+{
+  "reviews": {
+    "user_records": 25799,
+    "review_records": 59305
+  },
+  "items": {
+    "user_records": 88310,
+    "user_item_records": 5153209
+  },
+  "bundles": {
+    "bundle_records": 615,
+    "bundle_item_records": 3525
+  }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="基于 UCSD Steam Video Game and Bundle Dataset Version 1 的 Steam 游戏评论与玩家行为多维可视化分析平台"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317a3f0'/%3E%3Cpath d='M44 22c-6-8-19-6-21 4-1 4 1 7 4 9l-9 11c-2 3 1 7 4 5l9-9c6 2 14-1 16-8 1-5 0-9-3-12zm-9 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <title>SteamScope · Steam 游戏评论与玩家行为多维可视化分析平台</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #070d18; }
+      #app { min-height: 100%; }
+      .boot-splash {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        background: radial-gradient(900px 520px at 20% 0%, #12233f, #070d18 65%);
+        color: #9fb6d6; font: 13px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        letter-spacing: .04em; text-align: center;
+      }
+      .boot-splash b { display: block; font-size: 20px; letter-spacing: .02em; color: #e8f2ff; margin-bottom: 6px; }
+      .boot-splash b span { color: #4db5ff; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-splash">
+        <div>
+          <b>Steam<span>Scope</span></b>
+          正在启动可视化分析平台…
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
